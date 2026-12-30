@@ -315,6 +315,7 @@ npm run dev                  # http://localhost:3000
 | `npm test` | Run 41 Vitest tests: 35 golden claims, bundle verification with and without decisions, citation lock, coverage, mutation score, book analysis, certificate digest properties. |
 | `npm run eval` | Full evaluation harness. Prints the report and writes `docs/eval-report.json`. Exits non-zero if any headline check fails. |
 | `npm run typecheck` | `tsc --noEmit`. |
+| `npm run verify` | Run the full local/CI gate in order: typecheck, 41 tests, evaluation harness, production build. |
 | `npm run compile:replay` | Execute the six-agent pipeline live (requires a key in `.env.local`) and rewrite `src/agents/replay.json`. Without a key it records a deterministic-fallback run. |
 | `npm run test:e2e` | 40-assertion browser E2E (Playwright driving local Chrome/Edge headless) against `BASE_URL` (default `http://localhost:3000`). Start the app first. |
 
@@ -323,6 +324,8 @@ npm run dev                  # http://localhost:3000
 ```bash
 npm test
 npm run eval
+# or the full gate (typecheck + tests + eval + build):
+npm run verify
 # sample (abridged):
 #   Operative coverage     21/21 (100.0%)
 #   Quotes verified        34/34 verbatim (100.0%)
