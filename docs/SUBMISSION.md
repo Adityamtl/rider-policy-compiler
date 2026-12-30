@@ -10,8 +10,8 @@
 | **Tagline** | Insurance wording, compiled into rules a machine can defend. |
 | **Entrant** | Aditya Mittal |
 | **Repository** | <https://github.com/Adityamtl/rider-policy-compiler> (public, MIT) |
-| **Live deployment** | `{{LIVE_URL}}` |
-| **Walkthrough video** | `{{VIDEO_URL}}` |
+| **Live deployment** | **<https://rider-phi-ebon.vercel.app>** (Vercel production) |
+| **Walkthrough video** | `{{VIDEO_URL}}` (record from `docs/DEMO_SCRIPT.md`, then replace this placeholder) |
 | **Architecture deep-dive** | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) |
 | **Evaluation report** | [`docs/eval-report.json`](eval-report.json) |
 
@@ -171,8 +171,8 @@ npm run compile:replay
 
 ## 12. Submission checklist
 
-- [ ] Replace `{{LIVE_URL}}` with the production Vercel URL and confirm it loads in a fresh incognito window.
-- [ ] Replace `{{VIDEO_URL}}` with the public/unlisted walkthrough video URL from `docs/DEMO_SCRIPT.md`.
+- [x] Production Vercel URL live at <https://rider-phi-ebon.vercel.app> (verified in production; re-check in a fresh incognito window before submitting).
+- [ ] Replace `{{VIDEO_URL}}` with the public/unlisted walkthrough video URL from `docs/DEMO_SCRIPT.md` (record first; not yet recorded).
 - [ ] Confirm GitHub repo is public, default branch `main`, no secrets in history (`git log -p` / `.env.local` untracked).
 - [ ] Attach architecture diagram / screenshots if the Devpost form asks (files in `docs/screenshots/`).
 - [ ] Paste sections 1–4 into the Devpost “About the project” field; adjust within character limits.

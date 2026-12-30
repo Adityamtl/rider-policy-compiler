@@ -8,7 +8,7 @@ Built for the **Zyrelyx Global AI Hackathon 2026** (Dec 31, 2026 deadline).
 
 | | |
 |---|---|
-| **Live app** | v0.1 · see [Deployment](#deployment) |
+| **Live app** | **<https://rider-phi-ebon.vercel.app>** · production on Vercel |
 | **Walkthrough video** | see [`docs/SUBMISSION.md`](docs/SUBMISSION.md) for the final link |
 | **Architecture deep-dive** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | **Demo script / shot list** | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
@@ -349,7 +349,7 @@ vercel env add TURSO_AUTH_TOKEN
 vercel --prod
 ```
 
-The production deployment for this submission is linked at the top of this README and in [`docs/SUBMISSION.md`](docs/SUBMISSION.md). Even with no server-side environment variables, judges can exercise every view, the deterministic kernel, decisions, Impact Studio, certificate and the recorded Groq compile replay.
+The production deployment for this submission is **<https://rider-phi-ebon.vercel.app>** (Vercel project `rider`, production env includes `GROQ_API_KEY` and `GROQ_MODEL`, storage in-memory). Even with no server-side environment variables, judges can exercise every view, the deterministic kernel, decisions, Impact Studio, certificate and the recorded Groq compile replay.
 
 **What persists where (demo):**
 

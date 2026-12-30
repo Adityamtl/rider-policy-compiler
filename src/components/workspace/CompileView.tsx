@@ -83,10 +83,15 @@ function initialStages(): Record<AgentId, StageState> {
   return out;
 }
 
+/**
+ * Format a timestamp deterministically in UTC. The compile view is server-rendered,
+ * so using the browser's local timezone here would produce a React hydration mismatch
+ * (server in UTC vs. viewer's timezone).
+ */
 function formatTime(iso: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return `${d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZone: "UTC" })} UTC`;
 }
 
 function sourceLabel(source: AgentSource): string {

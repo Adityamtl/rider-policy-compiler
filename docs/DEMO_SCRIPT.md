@@ -4,7 +4,7 @@
 
 **Recording setup**
 
-- Production URL (or `npm run build && npm start` at `http://localhost:3000`) in a clean browser window.
+- Production URL **<https://rider-phi-ebon.vercel.app>** (or `npm run build && npm start` at `http://localhost:3000`) in a clean browser window.
 - 1440×900 or 1920×1080, browser zoom 100%, bookmarks bar hidden, one tab.
 - Start from a fresh workspace: open the app, click **Reset demo** in the sidebar if any decisions are recorded.
 - Record at 1080p/30 fps; keep the cursor deliberate. Use the on-screen elements the narration names.

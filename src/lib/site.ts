@@ -2,6 +2,7 @@ export const SITE = {
   name: "Rider",
   tagline: "Policy compiler with proof",
   github: "https://github.com/Adityamtl/rider-policy-compiler",
+  demo: "https://rider-phi-ebon.vercel.app",
   hackathon: "Zyrelyx Global AI Hackathon 2026",
 };
 

@@ -29,7 +29,8 @@ function formatDate(iso: string, withTime = false): string {
     day: "numeric",
     month: "long",
     year: "numeric",
-    ...(withTime ? { hour: "numeric", minute: "2-digit" } : {}),
+    timeZone: "UTC",
+    ...(withTime ? { hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short" } : {}),
   });
 }
 
