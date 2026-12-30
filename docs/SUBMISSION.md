@@ -11,7 +11,7 @@
 | **Entrant** | Aditya Mittal |
 | **Repository** | <https://github.com/Adityamtl/rider-policy-compiler> (public, MIT) |
 | **Live deployment** | **<https://rider-phi-ebon.vercel.app>** (Vercel production) |
-| **Walkthrough video** | `{{VIDEO_URL}}` (record from `docs/DEMO_SCRIPT.md`, then replace this placeholder) |
+| **Walkthrough video** | **<https://youtu.be/oCL3c8ALx5I>** (public YouTube, 5:35, 1080p, narrated) |
 | **Architecture deep-dive** | [`docs/ARCHITECTURE.md`](ARCHITECTURE.md) |
 | **Evaluation report** | [`docs/eval-report.json`](eval-report.json) |
 
@@ -169,12 +169,33 @@ npm run compile:replay
 - **Demo persistence.** Decisions and levers are stored in the visitor’s browser `localStorage`; compile-run checkpoints use in-memory storage unless Turso env vars are set. No reviewer authentication in this demo.
 - **Demo policy scope.** Coverage C personal property, exclusions X1–X5, E1 property effects, E2, E3 and CA-1. Coverage D, E, F, E1 business liability and claims-handling conditions are out of scope and listed on the certificate.
 
-## 12. Submission checklist
+## 12. Walkthrough video
+
+**<https://youtu.be/oCL3c8ALx5I>** · 5:35 · 1080p · public YouTube.
+
+| Time | Scene |
+|---|---|
+| 00:00 | Intro — the thesis: compile, counterexample, certify |
+| 00:04 | Landing — the problem and a live E2/X4 ruling: needs review ($0) → E2 controls ($3,100) → exclusion controls (denied) |
+| 01:01 | Workspace overview — proof at a glance, open decisions |
+| 01:21 | Wording — verbatim source highlights, E3, explicit dispositions |
+| 01:43 | Rules — typed predicates, arithmetic, locked citations, decision-armed rules |
+| 02:01 | Compile — **live** six-agent Groq run, 6/6 gates, Reader/Librarian/Compiler/Adversary/Verifier/Scribe artifacts |
+| 02:56 | Counterexamples — findings, 27/27 mutants killed, legacy ledger |
+| 03:21 | Decisions — record Replacement (+$22,500) and Exclusion controls; bundle version changes |
+| 04:00 | Claims simulator — CA-1 caps a two-story apartment at $2,500; townhouse pays $3,500 with full trace |
+| 04:34 | Impact Studio — Coverage C to $40,000 moves two fire claims, sandbox only |
+| 04:54 | Certificate — changes the business-limit reading, digest changes, downloads certificate JSON |
+| 05:24 | Outro — guarantees, links and scope |
+
+The video is recorded against the production app. The compile shown is a real run; that particular run had Reader agreement 26/31 and Adversary predictions confirmed 2/3, both displayed honestly in the UI. The recorded replay (`src/agents/replay.json`) and `docs/eval-report.json` come from a 29/31 and 3/3 run. Run-to-run variation is expected because those stages are live model calls; gates are always recomputed deterministically.
+
+## 13. Submission checklist
 
 - [x] Production Vercel URL live at <https://rider-phi-ebon.vercel.app> (verified in production; re-check in a fresh incognito window before submitting).
-- [ ] Replace `{{VIDEO_URL}}` with the public/unlisted walkthrough video URL from `docs/DEMO_SCRIPT.md` (record first; not yet recorded).
-- [ ] Confirm GitHub repo is public, default branch `main`, no secrets in history (`git log -p` / `.env.local` untracked).
-- [ ] Attach architecture diagram / screenshots if the Devpost form asks (files in `docs/screenshots/`).
+- [x] Publish the walkthrough video and link it from the README and this dossier: <https://youtu.be/oCL3c8ALx5I>.
+- [x] Confirm GitHub repo is public, default branch `main`, no secrets in history (`.env.local` untracked and ignored; `.vercel` ignored).
+- [x] Attach architecture diagram / screenshots if the Devpost form asks (files in `docs/screenshots/`; screenshots also embedded in README).
 - [ ] Paste sections 1–4 into the Devpost “About the project” field; adjust within character limits.
 - [ ] Add team members only if applicable.
 - [ ] Submit before **Dec 31, 2026, 8:45 PM IST** and confirm the email/Devpost confirmation.

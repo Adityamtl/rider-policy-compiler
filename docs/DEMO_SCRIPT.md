@@ -40,9 +40,11 @@
 
 ### Recording checklist
 
-- [ ] Fresh browser profile with app open; prior localStorage cleared.
-- [ ] No secrets visible: `.env.local` stays closed; browser shows only the app.
-- [ ] Zoom/scroll so relevant heading is visible in each shot.
-- [ ] Voice-over mentions: **synthetic policy**, **two open human decisions**, **zero LLM calls at claim time**, **27/27 mutants**, **35/35 golden**, **34/34 citations**, **6/6 gates**.
-- [ ] End with public repo URL (`github.com/Adityamtl/rider-policy-compiler`) and live URL.
-- [ ] Upload to YouTube (unlisted or public) / Loom with unrestricted access and paste the link into `docs/SUBMISSION.md` and the Devpost form.
+- [x] Fresh browser profile with app open; prior localStorage cleared.
+- [x] No secrets visible: `.env.local` stays closed; browser shows only the app.
+- [x] Zoom/scroll so relevant heading is visible in each shot.
+- [x] Voice-over mentions: **synthetic policy**, **two open human decisions**, **zero LLM calls at claim time**, **27/27 mutants**, **35/35 golden**, **34/34 citations**, **6/6 gates**.
+- [x] End with public repo URL (`github.com/Adityamtl/rider-policy-compiler`) and live URL.
+- [x] Published to YouTube (public): **<https://youtu.be/oCL3c8ALx5I>**.
+
+The published walkthrough is **5:35** at 1080p. It was recorded against the production deployment with Playwright using the script in `docs/SUBMISSION.md`; narration is synthetic TTS. The live compile in the video is a real Groq run (`openai/gpt-oss-120b` primary, `openai/gpt-oss-20b` for Scribe) and shows a run-to-run Reader agreement of 26/31 and Adversary 2/3 confirmed; the offline replay and `docs/eval-report.json` hold the recorded 29/31 and 3/3 run. A longer scene-by-scene outline is in the published video description.
