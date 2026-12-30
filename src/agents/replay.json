@@ -1,0 +1,426 @@
+{
+  "recordedAt": "2026-12-30T15:29:24.433Z",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "status": "passed",
+  "durationMs": 6096,
+  "productVersion": "1.4.0",
+  "memo": "Rider compiled Harbor Renters 2026. Base bundle version 1.4.0 includes 5 documents, 31 sections, 14 base rules, and 18 total rules with decision‑armed logic. Operative‑clause coverage is 21/21 operative sections compiled into rules; 10 non‑operative sections have explicit dispositions across 5 documents. Verbatim citations: 34 quotes across 18 rules resolve to cited sections. Golden claim suite: 35/35 boundary, endorsement, and state‑precedence claims pass. Mutation score: 27/27 seeded mutants killed (100%). Two ambiguities remain open; matching claims route to a named human decision with no payout computed until a resolution is recorded. Out‑of‑scope coverages were not compiled. Open drafting questions: 1) Does E1’s $2,500 limit replace or stack on Coverage C’s $500 limit? 2) Does E2’s worldwide theft coverage override the unattended‑vehicle exclusion?",
+  "caveats": [
+    "Ambiguities held open require human adjudication.",
+    "No payout until resolution recorded.",
+    "Out‑of‑scope coverages excluded from compilation."
+  ],
+  "gates": [
+    {
+      "id": "schema",
+      "label": "DSL schema",
+      "kind": "schema",
+      "passed": true,
+      "detail": "18 rules and 2 ambiguities conform to the rule schema.",
+      "metric": {
+        "value": 18,
+        "total": 18,
+        "unit": "rules"
+      }
+    },
+    {
+      "id": "citation",
+      "label": "Citation lock",
+      "kind": "citation",
+      "passed": true,
+      "detail": "34 verbatim quotes across 18 rules resolve to their cited sections.",
+      "metric": {
+        "value": 34,
+        "total": 34,
+        "unit": "quotes"
+      }
+    },
+    {
+      "id": "coverage",
+      "label": "Clause accounting",
+      "kind": "coverage",
+      "passed": true,
+      "detail": "21/21 operative sections compile to rules; 10 non-operative sections carry an explicit disposition across 5 documents.",
+      "metric": {
+        "value": 21,
+        "total": 21,
+        "unit": "operative sections"
+      }
+    },
+    {
+      "id": "tests",
+      "label": "Golden claim suite",
+      "kind": "test",
+      "passed": true,
+      "detail": "35/35 boundary, endorsement and state-precedence claims pass.",
+      "metric": {
+        "value": 35,
+        "total": 35,
+        "unit": "claims"
+      }
+    },
+    {
+      "id": "mutation",
+      "label": "Mutation score",
+      "kind": "mutation",
+      "passed": true,
+      "detail": "27/27 seeded rule mutants killed by the golden suite (100%).",
+      "metric": {
+        "value": 27,
+        "total": 27,
+        "unit": "mutants"
+      }
+    },
+    {
+      "id": "ambiguity",
+      "label": "Ambiguity gate",
+      "kind": "ambiguity",
+      "passed": true,
+      "detail": "2 contested wordings route matching claims to a named human decision; 4 resolution options are pre-compiled as rules and versioned.",
+      "metric": {
+        "value": 2,
+        "total": 2,
+        "unit": "ambiguities held open"
+      }
+    }
+  ],
+  "stages": [
+    {
+      "stage": "reader",
+      "summary": "31/31 sections read · 29/31 classification agreement with the verified inventory",
+      "detail": "Reader's inventory was checked against the source: 21 operative, 2 definition, 4 procedural, 4 out-of-scope. The verified disposition is retained wherever the model disagreed.",
+      "durationMs": 2174,
+      "model": "openai/gpt-oss-120b",
+      "artifact": {
+        "sectionsTotal": 31,
+        "sectionsParsed": 31,
+        "agreement": 29,
+        "operative": 21,
+        "definitions": 2,
+        "procedural": 4,
+        "notModeled": 4,
+        "disagreements": [
+          {
+            "id": "HR-C-2",
+            "suggested": "definition",
+            "canonical": "operative"
+          },
+          {
+            "id": "E2-II",
+            "suggested": "not_modeled",
+            "canonical": "operative"
+          }
+        ],
+        "modelSummary": "Classified sections into definitions, operative coverage changes, procedural duties, and non‑modeled lines like liability and loss‑of‑use."
+      }
+    },
+    {
+      "stage": "librarian",
+      "summary": "Indexed 31 sections across 5 forms · 34 verbatim quotes linked · 5 precedence notes",
+      "detail": "18 rules (base and decision-armed) mapped to 22 source sections. Every quote is verified character-for-character by the citation tool; model notes cannot alter the index.",
+      "durationMs": 1182,
+      "model": "openai/gpt-oss-20b",
+      "artifact": {
+        "documents": 5,
+        "sectionsIndexed": 31,
+        "rulesLinked": 18,
+        "citedSections": 22,
+        "verbatimQuotes": 34,
+        "precedenceNotes": [
+          {
+            "title": "E2 overrides Coverage C",
+            "documents": [
+              "E2",
+              "HR-100"
+            ],
+            "note": "E2’s scheduled item coverage replaces Coverage C for those items, providing a per-item limit and a $100 deductible instead of the $250 Coverage C deductible."
+          },
+          {
+            "title": "E3 replaces Exclusion X2",
+            "documents": [
+              "E3",
+              "HR-100"
+            ],
+            "note": "E3 adds coverage for water backup, overriding Exclusion X2, but its $500 deductible replaces the Coverage C deductible for those losses."
+          },
+          {
+            "title": "CA-1 limits E3 in CA apartments",
+            "documents": [
+              "CA-1",
+              "E3"
+            ],
+            "note": "In California, CA-1 caps E3’s water backup coverage at $2,500 for two‑story apartments and excludes E3 for units above the second story."
+          },
+          {
+            "title": "Business Property limits E1 and E2 conflict",
+            "documents": [
+              "E1",
+              "E2"
+            ],
+            "note": "E1 limits Business Property to $2,500 per loss, while E2’s scheduled items may include business property; the lower limit applies to overlapping items."
+          },
+          {
+            "title": "Deductible hierarchy",
+            "documents": [
+              "E2",
+              "E3",
+              "HR-100"
+            ],
+            "note": "For losses covered by E2 or E3, their respective deductibles ($100 or $500) replace the $250 Coverage C deductible; otherwise the $250 applies."
+          }
+        ],
+        "modelSummary": "E2 and E3 modify Coverage C, CA-1 limits E3 in California, and deductible rules prioritize endorsement-specific amounts."
+      }
+    },
+    {
+      "stage": "compiler",
+      "summary": "Lowered 21/21 operative clauses into 14 base rules + 4 decision-armed rules · 0 uncited rules",
+      "detail": "Deterministic lowering: the Compiler reads the verified clause inventory and emits typed grants, exclusions, limits and overrides. It spends zero model tokens — the same input always produces byte-identical rules.",
+      "durationMs": 41,
+      "model": "deterministic",
+      "artifact": {
+        "baseRules": 14,
+        "decisionRules": 4,
+        "totalRules": 18,
+        "byStage": {
+          "grant": 3,
+          "exclude": 8,
+          "limit": 6,
+          "override": 1
+        },
+        "operativeCovered": 21,
+        "operativeTotal": 21
+      }
+    },
+    {
+      "stage": "adversary",
+      "summary": "27/27 rule mutants killed · 3 adversarial probes executed · kernel confirmed 3/3 model predictions",
+      "detail": "Mutation testing flips deductibles, limits, caps, exclusions and overrides one at a time against the 35-claim golden suite. Probes are evaluated by the kernel, never by the model; a wrong prediction is recorded, not patched.",
+      "durationMs": 1407,
+      "model": "openai/gpt-oss-120b",
+      "artifact": {
+        "mutantsTotal": 27,
+        "mutantsKilled": 27,
+        "mutationScore": 1,
+        "probes": [
+          {
+            "id": "P1",
+            "note": "Scheduled theft in vehicle with E2 triggers override and ambiguity",
+            "claimSummary": "Stolen laptop from car",
+            "claim": {
+              "id": "PROBE-P1",
+              "policyNo": "PROBE-2026",
+              "claimant": "Adversarial probe",
+              "lossDate": "2026-12-30",
+              "reportedDate": "2026-12-31",
+              "description": "Stolen laptop from car",
+              "state": "TX",
+              "dwellingType": "apartment",
+              "stories": 1,
+              "endorsements": [
+                "E2"
+              ],
+              "peril": "theft",
+              "location": "in_vehicle",
+              "businessUse": false,
+              "category": "general",
+              "scheduledItem": {
+                "id": "PROBE-ITEM-P1",
+                "kind": "laptop",
+                "value": 500000
+              },
+              "amount": 500000,
+              "source": "manual"
+            },
+            "predicted": {
+              "decision": "needs_review",
+              "payout": 0
+            },
+            "verdict": {
+              "decision": "needs_review",
+              "payout": 0,
+              "headline": "Needs review — Does E2's worldwide theft coverage override the unattended-vehicle exclusion?"
+            },
+            "predictionCorrect": true,
+            "origin": "model"
+          },
+          {
+            "id": "P2",
+            "note": "Business use with E1 and claim >$2,500 hits amb-business-limit",
+            "claimSummary": "Office equipment damaged by fire",
+            "claim": {
+              "id": "PROBE-P2",
+              "policyNo": "PROBE-2026",
+              "claimant": "Adversarial probe",
+              "lossDate": "2026-12-30",
+              "reportedDate": "2026-12-31",
+              "description": "Office equipment damaged by fire",
+              "state": "NY",
+              "dwellingType": "townhouse",
+              "stories": 2,
+              "endorsements": [
+                "E1"
+              ],
+              "peril": "fire",
+              "location": "residence",
+              "businessUse": true,
+              "category": "general",
+              "amount": 300000,
+              "source": "manual"
+            },
+            "predicted": {
+              "decision": "needs_review",
+              "payout": 0
+            },
+            "verdict": {
+              "decision": "needs_review",
+              "payout": 0,
+              "headline": "Needs review — Does E1's $2,500 limit replace or stack on Coverage C's $500 limit?"
+            },
+            "predictionCorrect": true,
+            "origin": "model"
+          },
+          {
+            "id": "P3",
+            "note": "CA apartment >2 stories water backup excluded by CA‑1 clause",
+            "claimSummary": "Water backup from sewer on third floor",
+            "claim": {
+              "id": "PROBE-P3",
+              "policyNo": "PROBE-2026",
+              "claimant": "Adversarial probe",
+              "lossDate": "2026-12-30",
+              "reportedDate": "2026-12-31",
+              "description": "Water backup from sewer on third floor",
+              "state": "CA",
+              "dwellingType": "apartment",
+              "stories": 3,
+              "endorsements": [
+                "E3"
+              ],
+              "peril": "water_backup",
+              "location": "residence",
+              "businessUse": false,
+              "category": "general",
+              "amount": 400000,
+              "source": "manual"
+            },
+            "predicted": {
+              "decision": "denied",
+              "payout": 0
+            },
+            "verdict": {
+              "decision": "denied",
+              "payout": 0,
+              "headline": "Denied — CA-1: E3 does not apply to an apartment above the second story"
+            },
+            "predictionCorrect": true,
+            "origin": "model"
+          }
+        ],
+        "modelPredictionsCorrect": 3,
+        "modelPredictionsTotal": 3
+      }
+    },
+    {
+      "stage": "verifier",
+      "summary": "6/6 independent gates passed",
+      "detail": "Every gate is recomputed from the bundle and test artifacts. The Verifier does not read the Scribe's memo, cannot be overridden by an agent, and has no model dependency.",
+      "durationMs": 259,
+      "model": "deterministic",
+      "artifact": {
+        "passed": 6,
+        "total": 6,
+        "gates": [
+          {
+            "id": "schema",
+            "label": "DSL schema",
+            "kind": "schema",
+            "passed": true,
+            "detail": "18 rules and 2 ambiguities conform to the rule schema.",
+            "metric": {
+              "value": 18,
+              "total": 18,
+              "unit": "rules"
+            }
+          },
+          {
+            "id": "citation",
+            "label": "Citation lock",
+            "kind": "citation",
+            "passed": true,
+            "detail": "34 verbatim quotes across 18 rules resolve to their cited sections.",
+            "metric": {
+              "value": 34,
+              "total": 34,
+              "unit": "quotes"
+            }
+          },
+          {
+            "id": "coverage",
+            "label": "Clause accounting",
+            "kind": "coverage",
+            "passed": true,
+            "detail": "21/21 operative sections compile to rules; 10 non-operative sections carry an explicit disposition across 5 documents.",
+            "metric": {
+              "value": 21,
+              "total": 21,
+              "unit": "operative sections"
+            }
+          },
+          {
+            "id": "tests",
+            "label": "Golden claim suite",
+            "kind": "test",
+            "passed": true,
+            "detail": "35/35 boundary, endorsement and state-precedence claims pass.",
+            "metric": {
+              "value": 35,
+              "total": 35,
+              "unit": "claims"
+            }
+          },
+          {
+            "id": "mutation",
+            "label": "Mutation score",
+            "kind": "mutation",
+            "passed": true,
+            "detail": "27/27 seeded rule mutants killed by the golden suite (100%).",
+            "metric": {
+              "value": 27,
+              "total": 27,
+              "unit": "mutants"
+            }
+          },
+          {
+            "id": "ambiguity",
+            "label": "Ambiguity gate",
+            "kind": "ambiguity",
+            "passed": true,
+            "detail": "2 contested wordings route matching claims to a named human decision; 4 resolution options are pre-compiled as rules and versioned.",
+            "metric": {
+              "value": 2,
+              "total": 2,
+              "unit": "ambiguities held open"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stage": "scribe",
+      "summary": "Implementation memo drafted · 6/6 gates cited · 2 open decisions flagged for counsel",
+      "detail": "The Scribe can describe the proof but cannot change a rule, gate, citation or verdict. Its memo is documentation, not part of the certificate digest.",
+      "durationMs": 1121,
+      "model": "openai/gpt-oss-20b",
+      "artifact": {
+        "memo": "Rider compiled Harbor Renters 2026. Base bundle version 1.4.0 includes 5 documents, 31 sections, 14 base rules, and 18 total rules with decision‑armed logic. Operative‑clause coverage is 21/21 operative sections compiled into rules; 10 non‑operative sections have explicit dispositions across 5 documents. Verbatim citations: 34 quotes across 18 rules resolve to cited sections. Golden claim suite: 35/35 boundary, endorsement, and state‑precedence claims pass. Mutation score: 27/27 seeded mutants killed (100%). Two ambiguities remain open; matching claims route to a named human decision with no payout computed until a resolution is recorded. Out‑of‑scope coverages were not compiled. Open drafting questions: 1) Does E1’s $2,500 limit replace or stack on Coverage C’s $500 limit? 2) Does E2’s worldwide theft coverage override the unattended‑vehicle exclusion?",
+        "caveats": [
+          "Ambiguities held open require human adjudication.",
+          "No payout until resolution recorded.",
+          "Out‑of‑scope coverages excluded from compilation."
+        ]
+      }
+    }
+  ]
+}

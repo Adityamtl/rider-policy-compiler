@@ -1,0 +1,535 @@
+{
+  "generatedBy": "scripts/eval.ts",
+  "product": {
+    "name": "Harbor Renters 2026",
+    "code": "HR-100 + E1 / E2 / E3 / CA-1",
+    "carrier": "Harbor Mutual Insurance Company (illustrative)",
+    "line": "Personal lines — renters property",
+    "effective": "01 Jan 2026",
+    "jurisdiction": "CA · TX · WA · NY · IL",
+    "synthetic": true
+  },
+  "bundle": {
+    "baseVersion": "1.4.0",
+    "baseRules": 14,
+    "decisionRulesTotal": 4,
+    "totalRulesAllOptions": 18,
+    "activeRulesOpen": 14,
+    "activeRulesWithTwoDecisions": 16,
+    "ambiguities": 2,
+    "ambiguityOptions": 4
+  },
+  "wording": {
+    "documents": 5,
+    "sections": 31,
+    "operative": 21,
+    "definitions": 2,
+    "procedural": 4,
+    "notModeled": 4,
+    "operativeCovered": 21,
+    "uncitedOperative": [],
+    "missingDisposition": [],
+    "scheduledItems": 3
+  },
+  "citation": {
+    "quotes": 34,
+    "bad": 0,
+    "badDetails": []
+  },
+  "gatesOpen": [
+    {
+      "id": "schema",
+      "label": "DSL schema",
+      "passed": true,
+      "metric": {
+        "value": 18,
+        "total": 18,
+        "unit": "rules"
+      },
+      "detail": "18 rules and 2 ambiguities conform to the rule schema."
+    },
+    {
+      "id": "citation",
+      "label": "Citation lock",
+      "passed": true,
+      "metric": {
+        "value": 34,
+        "total": 34,
+        "unit": "quotes"
+      },
+      "detail": "34 verbatim quotes across 18 rules resolve to their cited sections."
+    },
+    {
+      "id": "coverage",
+      "label": "Clause accounting",
+      "passed": true,
+      "metric": {
+        "value": 21,
+        "total": 21,
+        "unit": "operative sections"
+      },
+      "detail": "21/21 operative sections compile to rules; 10 non-operative sections carry an explicit disposition across 5 documents."
+    },
+    {
+      "id": "tests",
+      "label": "Golden claim suite",
+      "passed": true,
+      "metric": {
+        "value": 35,
+        "total": 35,
+        "unit": "claims"
+      },
+      "detail": "35/35 boundary, endorsement and state-precedence claims pass."
+    },
+    {
+      "id": "mutation",
+      "label": "Mutation score",
+      "passed": true,
+      "metric": {
+        "value": 27,
+        "total": 27,
+        "unit": "mutants"
+      },
+      "detail": "27/27 seeded rule mutants killed by the golden suite (100%)."
+    },
+    {
+      "id": "ambiguity",
+      "label": "Ambiguity gate",
+      "passed": true,
+      "metric": {
+        "value": 2,
+        "total": 2,
+        "unit": "ambiguities held open"
+      },
+      "detail": "2 contested wordings route matching claims to a named human decision; 4 resolution options are pre-compiled as rules and versioned."
+    }
+  ],
+  "golden": {
+    "total": 35,
+    "passed": 35,
+    "failed": [],
+    "byExpected": {
+      "covered": 22,
+      "denied": 10,
+      "needs_review": 3
+    },
+    "withDecisions": 6,
+    "openGateCases": [
+      "G17",
+      "G21",
+      "G25"
+    ]
+  },
+  "mutation": {
+    "total": 27,
+    "killed": 27,
+    "survived": 0,
+    "score": 1,
+    "survivors": [],
+    "mutants": [
+      {
+        "id": "base_cov_c__deductible_zero",
+        "ruleId": "base_cov_c",
+        "description": "base_cov_c: zero out the deductible",
+        "status": "killed",
+        "killedBy": "G01"
+      },
+      {
+        "id": "base_cov_c__limit_widen",
+        "ruleId": "base_cov_c",
+        "description": "base_cov_c: widen the grant limit (fixed limits ×1.5; scheduled value → $500 flat)",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "e2_scheduled__deductible_zero",
+        "ruleId": "e2_scheduled",
+        "description": "e2_scheduled: zero out the deductible",
+        "status": "killed",
+        "killedBy": "G12"
+      },
+      {
+        "id": "e2_scheduled__limit_widen",
+        "ruleId": "e2_scheduled",
+        "description": "e2_scheduled: widen the grant limit (fixed limits ×1.5; scheduled value → $500 flat)",
+        "status": "killed",
+        "killedBy": "G12"
+      },
+      {
+        "id": "e3_water_backup__deductible_zero",
+        "ruleId": "e3_water_backup",
+        "description": "e3_water_backup: zero out the deductible",
+        "status": "killed",
+        "killedBy": "G07"
+      },
+      {
+        "id": "e3_water_backup__limit_widen",
+        "ruleId": "e3_water_backup",
+        "description": "e3_water_backup: widen the grant limit (fixed limits ×1.5; scheduled value → $500 flat)",
+        "status": "killed",
+        "killedBy": "G07"
+      },
+      {
+        "id": "base_excl_flood__disabled",
+        "ruleId": "base_excl_flood",
+        "description": "base_excl_flood: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G05"
+      },
+      {
+        "id": "base_excl_water_backup__disabled",
+        "ruleId": "base_excl_water_backup",
+        "description": "base_excl_water_backup: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G06"
+      },
+      {
+        "id": "base_excl_mysterious__disabled",
+        "ruleId": "base_excl_mysterious",
+        "description": "base_excl_mysterious: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "base_excl_vehicle_theft__disabled",
+        "ruleId": "base_excl_vehicle_theft",
+        "description": "base_excl_vehicle_theft: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G15"
+      },
+      {
+        "id": "base_excl_intentional__disabled",
+        "ruleId": "base_excl_intentional",
+        "description": "base_excl_intentional: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "e3_excl_flood__disabled",
+        "ruleId": "e3_excl_flood",
+        "description": "e3_excl_flood: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G11"
+      },
+      {
+        "id": "ca1_backup_apartment_exclusion__disabled",
+        "ruleId": "ca1_backup_apartment_exclusion",
+        "description": "ca1_backup_apartment_exclusion: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G08"
+      },
+      {
+        "id": "base_money_cap__disabled",
+        "ruleId": "base_money_cap",
+        "description": "base_money_cap: disable the limit rule",
+        "status": "killed",
+        "killedBy": "G04"
+      },
+      {
+        "id": "base_money_cap__cap_doubled",
+        "ruleId": "base_money_cap",
+        "description": "base_money_cap: double the cap amount",
+        "status": "killed",
+        "killedBy": "G04"
+      },
+      {
+        "id": "base_jewelry_theft_cap__disabled",
+        "ruleId": "base_jewelry_theft_cap",
+        "description": "base_jewelry_theft_cap: disable the limit rule",
+        "status": "killed",
+        "killedBy": "G03"
+      },
+      {
+        "id": "base_jewelry_theft_cap__cap_doubled",
+        "ruleId": "base_jewelry_theft_cap",
+        "description": "base_jewelry_theft_cap: double the cap amount",
+        "status": "killed",
+        "killedBy": "G03"
+      },
+      {
+        "id": "base_business_cap__disabled",
+        "ruleId": "base_business_cap",
+        "description": "base_business_cap: disable the limit rule",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "base_business_cap__cap_doubled",
+        "ruleId": "base_business_cap",
+        "description": "base_business_cap: double the cap amount",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "ca1_backup_two_story_cap__disabled",
+        "ruleId": "ca1_backup_two_story_cap",
+        "description": "ca1_backup_two_story_cap: disable the limit rule",
+        "status": "killed",
+        "killedBy": "G09"
+      },
+      {
+        "id": "ca1_backup_two_story_cap__cap_doubled",
+        "ruleId": "ca1_backup_two_story_cap",
+        "description": "ca1_backup_two_story_cap: double the cap amount",
+        "status": "killed",
+        "killedBy": "G09"
+      },
+      {
+        "id": "res_business_cap_2500__disabled",
+        "ruleId": "res_business_cap_2500",
+        "description": "res_business_cap_2500: disable the limit rule",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "res_business_cap_2500__cap_doubled",
+        "ruleId": "res_business_cap_2500",
+        "description": "res_business_cap_2500: double the cap amount",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "res_business_cap_3000__disabled",
+        "ruleId": "res_business_cap_3000",
+        "description": "res_business_cap_3000: disable the limit rule",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "res_business_cap_3000__cap_doubled",
+        "ruleId": "res_business_cap_3000",
+        "description": "res_business_cap_3000: double the cap amount",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "res_vehicle_theft_e2_override__disabled",
+        "ruleId": "res_vehicle_theft_e2_override",
+        "description": "res_vehicle_theft_e2_override: disable the override",
+        "status": "killed",
+        "killedBy": "G17a"
+      },
+      {
+        "id": "res_vehicle_theft_exclusion__disabled",
+        "ruleId": "res_vehicle_theft_exclusion",
+        "description": "res_vehicle_theft_exclusion: disable the exclusion",
+        "status": "killed",
+        "killedBy": "G17b"
+      }
+    ]
+  },
+  "book": {
+    "total": 120,
+    "seed": 20261231,
+    "legacy": {
+      "paid": 102,
+      "denied": 18,
+      "paidTotal": 34170000
+    },
+    "open": {
+      "counts": {
+        "covered": 80,
+        "denied": 24,
+        "needs_review": 16
+      },
+      "enginePaid": 26613100,
+      "legacyPaid": 34170000,
+      "paidDelta": -7556900,
+      "needsReviewClaimed": 5873000,
+      "disagreements": 28,
+      "legacyDefects": 12,
+      "openDecisions": 16,
+      "disagreementKinds": {
+        "open_decision": 16,
+        "legacy_defect": 12
+      },
+      "grossDisagreementDelta": 7556900
+    },
+    "scenarios": [
+      {
+        "label": "Open (no recorded decisions)",
+        "decisions": {},
+        "counts": {
+          "covered": 80,
+          "denied": 24,
+          "needs_review": 16
+        },
+        "enginePaid": 26613100,
+        "legacyPaid": 34170000,
+        "paidDelta": -7556900,
+        "disagreements": 28,
+        "legacyDefects": 12,
+        "openDecisionRows": 16
+      },
+      {
+        "label": "Replacement + Exclusion controls",
+        "decisions": {
+          "amb-business-limit": "replace",
+          "amb-vehicle-theft": "exclusion_controls"
+        },
+        "counts": {
+          "covered": 90,
+          "denied": 30,
+          "needs_review": 0
+        },
+        "enginePaid": 28863100,
+        "legacyPaid": 34170000,
+        "paidDelta": -5306900,
+        "disagreements": 18,
+        "legacyDefects": 12,
+        "openDecisionRows": 0
+      },
+      {
+        "label": "Replacement + E2 controls",
+        "decisions": {
+          "amb-business-limit": "replace",
+          "amb-vehicle-theft": "e2_controls"
+        },
+        "counts": {
+          "covered": 96,
+          "denied": 24,
+          "needs_review": 0
+        },
+        "enginePaid": 30470800,
+        "legacyPaid": 34170000,
+        "paidDelta": -3699200,
+        "disagreements": 12,
+        "legacyDefects": 12,
+        "openDecisionRows": 0
+      },
+      {
+        "label": "Stacked + Exclusion controls",
+        "decisions": {
+          "amb-business-limit": "stack",
+          "amb-vehicle-theft": "exclusion_controls"
+        },
+        "counts": {
+          "covered": 90,
+          "denied": 30,
+          "needs_review": 0
+        },
+        "enginePaid": 29363100,
+        "legacyPaid": 34170000,
+        "paidDelta": -4806900,
+        "disagreements": 28,
+        "legacyDefects": 12,
+        "openDecisionRows": 0
+      },
+      {
+        "label": "Stacked + E2 controls",
+        "decisions": {
+          "amb-business-limit": "stack",
+          "amb-vehicle-theft": "e2_controls"
+        },
+        "counts": {
+          "covered": 96,
+          "denied": 24,
+          "needs_review": 0
+        },
+        "enginePaid": 30970800,
+        "legacyPaid": 34170000,
+        "paidDelta": -3199200,
+        "disagreements": 22,
+        "legacyDefects": 12,
+        "openDecisionRows": 0
+      }
+    ],
+    "paidRange": {
+      "min": 26613100,
+      "max": 30970800,
+      "spread": 4357700
+    },
+    "optionImpacts": [
+      {
+        "ambiguityId": "amb-business-limit",
+        "title": "Does E1's $2,500 limit replace or stack on Coverage C's $500 limit?",
+        "options": [
+          {
+            "optionId": "replace",
+            "label": "Replacement",
+            "claimsAffected": 10,
+            "covered": 90,
+            "denied": 24,
+            "needsReview": 6,
+            "paid": 28863100,
+            "deltaVsOpen": 2250000,
+            "paidFormatted": "$288,631",
+            "deltaFormatted": "$22,500"
+          },
+          {
+            "optionId": "stack",
+            "label": "Stacked",
+            "claimsAffected": 10,
+            "covered": 90,
+            "denied": 24,
+            "needsReview": 6,
+            "paid": 29363100,
+            "deltaVsOpen": 2750000,
+            "paidFormatted": "$293,631",
+            "deltaFormatted": "$27,500"
+          }
+        ]
+      },
+      {
+        "ambiguityId": "amb-vehicle-theft",
+        "title": "Does E2's worldwide theft coverage override the unattended-vehicle exclusion?",
+        "options": [
+          {
+            "optionId": "e2_controls",
+            "label": "Endorsement controls",
+            "claimsAffected": 6,
+            "covered": 86,
+            "denied": 24,
+            "needsReview": 10,
+            "paid": 28220800,
+            "deltaVsOpen": 1607700,
+            "paidFormatted": "$282,208",
+            "deltaFormatted": "$16,077"
+          },
+          {
+            "optionId": "exclusion_controls",
+            "label": "Exclusion controls",
+            "claimsAffected": 6,
+            "covered": 80,
+            "denied": 30,
+            "needsReview": 10,
+            "paid": 26613100,
+            "deltaVsOpen": 0,
+            "paidFormatted": "$266,131",
+            "deltaFormatted": "$0"
+          }
+        ]
+      }
+    ],
+    "spotCheck": {
+      "claimId": "CLM-0001",
+      "explanation": {
+        "kind": "engine_stricter",
+        "title": "Engine applies wording more strictly",
+        "detail": "Rider denies or reduces the claim based on a rule the legacy baseline did not apply."
+      }
+    }
+  },
+  "certificate": {
+    "openDigest": "cdedd34ff5af391181303f2bde2dc7fb1015bcf2836c6719caa18bad67584ae8",
+    "openDecisionsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "openStatus": "certified_with_open_decisions",
+    "openAllGatesPassed": true,
+    "decidedDigest": "9c6d07f4fae01ed6a6dd732583e31dae252df57f097d83bc91559d6811e4a094",
+    "decidedStatus": "certified",
+    "decidedAllGatesPassed": true,
+    "decidedRuleCount": 16,
+    "stackE2Digest": "658acedaf594effb2e32a3a2d0c5943e1ccc38c8fa87d507d004e71577fef260",
+    "deterministic": true,
+    "digestChangesWithDecision": true,
+    "digestChangesWithDifferentReading": true
+  },
+  "replay": {
+    "recordedAt": "2026-12-30T15:29:24.433Z",
+    "model": "openai/gpt-oss-120b",
+    "provider": "groq",
+    "durationMs": 6096,
+    "stages": 6,
+    "status": "passed"
+  }
+}
