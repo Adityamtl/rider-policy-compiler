@@ -417,4 +417,4 @@ Rider is a hackathon proof of concept built around a **synthetic** policy. It is
 
 ## License
 
-MIT © 2026 Rider contributors. See [`LICENSE`](LICENSE).
+MIT © 2026 Aditya Mittal. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md) for the synthetic-policy disclaimer.

@@ -1,0 +1,5 @@
+.env*
+docs/screenshots
+# local tooling
+.vercel
+*.tsbuildinfo
