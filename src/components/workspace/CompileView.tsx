@@ -38,12 +38,12 @@ const AGENT_ICONS: Record<AgentId, React.ComponentType<{ size?: number }>> = {
 };
 
 const AGENT_ACCENTS: Record<AgentId, { bg: string; fg: string }> = {
-  reader: { bg: "rgba(52,211,153,.14)", fg: "#6ee7b7" },
-  librarian: { bg: "rgba(34,211,238,.14)", fg: "#67e8f9" },
-  compiler: { bg: "rgba(167,139,250,.14)", fg: "#c4b5fd" },
-  adversary: { bg: "rgba(251,191,36,.14)", fg: "#fcd34d" },
-  verifier: { bg: "rgba(52,211,153,.14)", fg: "#6ee7b7" },
-  scribe: { bg: "rgba(148,163,184,.14)", fg: "#cbd5e1" },
+  reader: { bg: "rgba(5,150,105,.1)", fg: "#059669" },
+  librarian: { bg: "rgba(2,132,199,.1)", fg: "#0284c7" },
+  compiler: { bg: "rgba(124,58,237,.1)", fg: "#7c3aed" },
+  adversary: { bg: "rgba(217,119,6,.1)", fg: "#d97706" },
+  verifier: { bg: "rgba(5,150,105,.1)", fg: "#059669" },
+  scribe: { bg: "rgba(82,82,91,.1)", fg: "#52525b" },
 };
 
 type StageStatus = "idle" | "running" | "done" | "error";
@@ -348,7 +348,7 @@ export function CompileView() {
 
       {error && (
         <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-[var(--red-line)] bg-[var(--red-bg)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-2.5 text-[12.5px] text-rose-300">
+          <div className="flex items-start gap-2.5 text-[12.5px] text-rose-600">
             <CircleAlert size={16} className="mt-0.5 shrink-0" />
             <p><span className="font-bold">Run issue:</span> {error}</p>
           </div>
@@ -425,8 +425,8 @@ export function CompileView() {
 
                     {st.status === "running" && (
                       <div className="mt-3.5 space-y-2 rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--card-2)] p-3.5">
-                        <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-white/[0.1]" />
-                        <div className="h-2.5 w-1/2 animate-pulse rounded-full bg-white/[0.07]" />
+                        <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-zinc-100" />
+                        <div className="h-2.5 w-1/2 animate-pulse rounded-full bg-zinc-100" />
                         <p className="text-[11px] font-semibold text-[var(--muted)]">Calling {meta.tools[0]}()…</p>
                       </div>
                     )}
@@ -463,7 +463,7 @@ export function CompileView() {
             {gates.length === 0 ? (
               <div className="space-y-2.5 p-5">
                 {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-9 animate-pulse rounded-lg bg-white/[0.06]" />
+                  <div key={i} className="h-9 animate-pulse rounded-lg bg-zinc-100" />
                 ))}
                 <p className="text-[11.5px] text-[var(--muted)]">Waiting for the Verifier…</p>
               </div>
@@ -512,9 +512,9 @@ export function CompileView() {
                 </>
               ) : (
                 <div className="space-y-2">
-                  <div className="h-3 w-full animate-pulse rounded-full bg-white/[0.08]" />
-                  <div className="h-3 w-11/12 animate-pulse rounded-full bg-white/[0.07]" />
-                  <div className="h-3 w-4/5 animate-pulse rounded-full bg-white/[0.07]" />
+                  <div className="h-3 w-full animate-pulse rounded-full bg-zinc-100" />
+                  <div className="h-3 w-11/12 animate-pulse rounded-full bg-zinc-100" />
+                  <div className="h-3 w-4/5 animate-pulse rounded-full bg-zinc-100" />
                   <p className="pt-2 text-[11.5px] text-[var(--muted)]">Scribe writes the memo after the Verifier closes the gates.</p>
                 </div>
               )}
@@ -543,7 +543,7 @@ export function CompileView() {
               ) : (
                 runs.slice(0, 6).map((r) => (
                   <div key={r.id} className="flex items-center gap-3 px-5 py-3">
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${r.status === "passed" ? "bg-[var(--mint)] text-emerald-300" : "bg-[var(--red-bg)] text-[var(--red)]"}`}>
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${r.status === "passed" ? "bg-[var(--mint)] text-emerald-600" : "bg-[var(--red-bg)] text-[var(--red)]"}`}>
                       {r.status === "passed" ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -559,7 +559,7 @@ export function CompileView() {
             </div>
             <div className="flex items-center justify-between border-t border-[var(--line)] bg-[var(--card-2)] px-5 py-3 text-[11px] text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5"><History size={12} /> Exhibit only — compile runs never change claim decisions.</span>
-              <a href="/api/runs" className="font-mono font-bold text-[var(--green)] hover:text-white/90" target="_blank" rel="noreferrer">/api/runs</a>
+              <a href="/api/runs" className="font-mono font-bold text-[var(--green)] hover:text-zinc-950" target="_blank" rel="noreferrer">/api/runs</a>
             </div>
           </section>
         </div>
@@ -618,7 +618,7 @@ function StageArtifact({
           <span className="pill pill-green">{a.verbatimQuotes} verbatim quotes</span>
           <span className="pill pill-blue">{a.precedenceNotes.length} precedence notes</span>
         </div>
-        <button type="button" onClick={onToggle} className="mt-2.5 text-[11.5px] font-bold text-[var(--green)] hover:text-white/90">
+        <button type="button" onClick={onToggle} className="mt-2.5 text-[11.5px] font-bold text-[var(--green)] hover:text-zinc-950">
           {expanded ? "Hide precedence notes" : `Read ${a.precedenceNotes.length} precedence notes`}
         </button>
         {expanded && (
@@ -685,7 +685,7 @@ function StageArtifact({
                   </span>
                 )}
                 {p.predictionCorrect === true && <span className="inline-flex items-center gap-1 font-bold text-[var(--green)]"><CheckCircle2 size={11} /> confirmed</span>}
-                {p.predictionCorrect === false && <span className="inline-flex items-center gap-1 font-bold text-amber-300"><CircleAlert size={11} /> kernel overruled model</span>}
+                {p.predictionCorrect === false && <span className="inline-flex items-center gap-1 font-bold text-amber-600"><CircleAlert size={11} /> kernel overruled model</span>}
                 {p.origin === "canonical" && <span className="pill pill-neutral">canonical probe</span>}
               </div>
             </div>

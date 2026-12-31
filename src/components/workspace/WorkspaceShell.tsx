@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { BrandLockup } from "@/components/Brand";
+import { Badge } from "@/components/ui/badge";
 import { BASE_BUNDLE } from "@/core/bundle";
 import { NAV, SITE } from "@/lib/site";
 import { useWorkspace } from "./WorkspaceProvider";
@@ -66,33 +67,32 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         <Link href="/" aria-label="Rider home">
           <BrandLockup />
         </Link>
-        <button type="button" className="rounded-lg p-2 text-slate-300 hover:bg-white/10 lg:hidden" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
+        <button type="button" className="rounded-md p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 lg:hidden" onClick={() => setMobileOpen(false)} aria-label="Close navigation">
           <X size={18} />
         </button>
       </div>
 
       {/* Product card */}
-      <div className="relative mx-1 mt-5 overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(160deg,rgba(52,211,153,.1),rgba(255,255,255,.025)_55%)] p-3.5">
-        <div className="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-emerald-400/15 blur-2xl" aria-hidden />
-        <div className="relative flex items-center justify-between">
-          <span className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-400">Product</span>
-          <span className="inline-flex items-center gap-1.5 text-[9.5px] font-bold text-emerald-300">
-            <span className="dot dot-pulse h-1.5 w-1.5 bg-emerald-300" /> Verified compile
-          </span>
+      <div className="mx-1 mt-5 rounded-xl border border-zinc-200 bg-zinc-50 p-3.5">
+        <div className="flex items-center justify-between">
+          <span className="text-[9px] font-semibold uppercase tracking-[0.16em] text-zinc-500">Product</span>
+          <Badge variant="success" className="!py-0.5 text-[10px]">
+            <span className="dot dot-pulse h-1.5 w-1.5 bg-emerald-500" /> Verified compile
+          </Badge>
         </div>
-        <p className="font-display relative mt-2 text-[19px] font-semibold leading-tight tracking-[-0.02em] text-white">Harbor Renters 2026</p>
-        <p className="relative mt-0.5 text-[10.5px] text-slate-400">5 forms · 31 sections · synthetic</p>
-        <div className="relative mt-3 flex flex-wrap gap-1.5">
-          <span className="inline-flex items-center gap-1 rounded-md border border-white/[0.08] bg-black/30 px-2 py-0.5 font-mono text-[9.5px] text-emerald-200/90">
+        <p className="font-display mt-2 text-[19px] font-semibold leading-tight tracking-[-0.02em] text-zinc-950">Harbor Renters 2026</p>
+        <p className="mt-0.5 text-[10.5px] text-zinc-500">5 forms · 31 sections · synthetic</p>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          <span className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[9.5px] text-zinc-700">
             {composed.version.length > 30 ? `v${BASE_BUNDLE.version} + ${decisionCount} decision${decisionCount === 1 ? "" : "s"}` : `v${composed.version}`}
           </span>
         </div>
       </div>
 
-      <nav className="mt-5 flex-1 space-y-4 px-2">
+      <nav className="mt-5 flex-1 space-y-4 px-1">
         {GROUPS.map((group) => (
           <div key={group.label}>
-            <p className="px-2 pb-2 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">{group.label}</p>
+            <p className="px-2 pb-2 text-[9.5px] font-semibold uppercase tracking-[0.16em] text-zinc-400">{group.label}</p>
             <div className="space-y-0.5">
               {group.items.map((href) => {
                 const item = NAV.find((n) => n.href === href)!;
@@ -104,7 +104,7 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
                     <span>{item.label}</span>
                     {href === "/workspace/decisions" && openCount > 0 && <span className="ws-nav-badge">{openCount}</span>}
                     {href === "/workspace/impact" && sandbox.changedLevers.length > 0 && (
-                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-amber-300 shadow-[0_0_8px_rgba(251,191,36,.8)]" title="Sandbox levers active" />
+                      <span className="ml-auto h-1.5 w-1.5 rounded-full bg-amber-500" title="Sandbox levers active" />
                     )}
                   </Link>
                 );
@@ -114,28 +114,28 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
 
-      <div className="mt-4 space-y-2 border-t border-white/[0.07] px-1 pt-3">
-        {storageError && <p className="rounded-lg border border-rose-300/20 bg-rose-400/10 px-2 py-1.5 text-[10.5px] text-rose-200">{storageError}</p>}
+      <div className="mt-4 space-y-2 border-t border-zinc-200 px-1 pt-3">
+        {storageError && <p className="rounded-lg border border-rose-200 bg-rose-50 px-2 py-1.5 text-[10.5px] text-rose-700">{storageError}</p>}
         <div className="flex items-center justify-between gap-2">
-          <a href={SITE.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[11px] font-semibold text-slate-400 transition-colors hover:text-white">
+          <a href={SITE.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[11px] font-medium text-zinc-500 transition-colors hover:text-zinc-950">
             GitHub <ArrowUpRight size={12} />
           </a>
-          <button type="button" onClick={handleReset} className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[11px] font-semibold text-slate-400 transition-colors hover:bg-white/5 hover:text-white">
+          <button type="button" onClick={handleReset} className="inline-flex items-center gap-1.5 rounded-lg px-1.5 py-1 text-[11px] font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-950">
             <RotateCcw size={11} /> Reset demo
           </button>
         </div>
-        <div className="rounded-xl border border-white/[0.08] bg-white/[0.03] p-2.5">
+        <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-2.5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-[11px] font-extrabold text-[#1c1202]">MO</span>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-[11px] font-bold text-white">MO</span>
             <div className="min-w-0 leading-tight">
-              <p className="truncate text-[12px] font-bold text-white">Maya Okafor</p>
-              <p className="truncate text-[10px] text-slate-400">Product Counsel · demo reviewer</p>
+              <p className="truncate text-[12px] font-semibold text-zinc-950">Maya Okafor</p>
+              <p className="truncate text-[10px] text-zinc-500">Product Counsel · demo reviewer</p>
             </div>
           </div>
-          <div className="mt-2 flex items-center gap-1.5 border-t border-white/[0.07] pt-2 text-[10px] text-slate-400">
-            <ShieldCheck size={11} className="text-emerald-300" />
+          <div className="mt-2 flex items-center gap-1.5 border-t border-zinc-200 pt-2 text-[10px] text-zinc-500">
+            <ShieldCheck size={11} className="text-emerald-600" />
             {openCount === 0 ? (
-              <span className="inline-flex items-center gap-1">All decisions recorded <Check size={10} className="text-emerald-300" /></span>
+              <span className="inline-flex items-center gap-1">All decisions recorded <Check size={10} className="text-emerald-600" /></span>
             ) : (
               <span>{openCount} open decision{openCount === 1 ? "" : "s"} · {decisionCount} recorded</span>
             )}
@@ -155,8 +155,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             <BrandLockup compact />
           </Link>
           <div className="flex items-center gap-2">
-            {openCount > 0 && <span className="pill pill-amber">{openCount} open</span>}
-            <button type="button" onClick={() => setMobileOpen(true)} className="rounded-lg border border-white/15 p-2 text-slate-100" aria-label="Open navigation">
+            {openCount > 0 && <Badge variant="warning">{openCount} open</Badge>}
+            <button type="button" onClick={() => setMobileOpen(true)} className="rounded-md border border-zinc-200 bg-white p-2 text-zinc-900 shadow-sm" aria-label="Open navigation">
               <Menu size={17} />
             </button>
           </div>

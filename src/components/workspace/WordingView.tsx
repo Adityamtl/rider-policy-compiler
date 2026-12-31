@@ -142,25 +142,25 @@ export function WordingView() {
                 }}
                 className={`w-full rounded-xl border px-3.5 py-3 text-left transition-all ${
                   active
-                    ? "border-emerald-300/45 bg-emerald-300/[0.09] text-white shadow-[0_0_0_1px_rgba(52,211,153,.15),0_18px_40px_-24px_rgba(52,211,153,.4)]"
-                    : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--line-strong)] hover:bg-white/[0.06]"
+                    ? "border-emerald-600/45 bg-emerald-600/[0.09] text-zinc-950 shadow-[0_0_0_1px_rgba(5,150,105,0.25)]"
+                    : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--line-strong)] hover:bg-zinc-100"
                 }`}
                 aria-pressed={active}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`font-mono text-[10.5px] font-bold ${active ? "text-[#a8dfc3]" : "text-[var(--faint)]"}`}>{d.id}</span>
-                  <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.08em] ${active ? "bg-white/10 text-white" : status.cls}`}>
+                  <span className={`font-mono text-[10.5px] font-bold ${active ? "text-emerald-600" : "text-[var(--faint)]"}`}>{d.id}</span>
+                  <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.08em] ${active ? "bg-zinc-100 text-zinc-950" : status.cls}`}>
                     {d.status === "state_amendment" ? "State" : status.label}
                   </span>
                 </div>
-                <p className={`mt-1.5 text-[13px] font-bold leading-snug ${active ? "text-[#fbf8f1]" : "text-[var(--ink)]"}`}>{d.title}</p>
-                <p className={`mt-1 text-[10.5px] ${active ? "text-[#eae4d7]/55" : "text-[var(--muted)]"}`}>
+                <p className={`mt-1.5 text-[13px] font-bold leading-snug ${active ? "text-zinc-950" : "text-[var(--ink)]"}`}>{d.title}</p>
+                <p className={`mt-1 text-[10.5px] ${active ? "text-zinc-500" : "text-[var(--muted)]"}`}>
                   {d.sections.length} sections · {op} operative
                 </p>
               </button>
             );
           })}
-          <div className="mt-4 rounded-xl border border-dashed border-[var(--line-strong)] bg-white/[0.03] p-3.5 text-[11px] leading-relaxed text-[var(--muted)]">
+          <div className="mt-4 rounded-xl border border-dashed border-[var(--line-strong)] bg-zinc-50 p-3.5 text-[11px] leading-relaxed text-[var(--muted)]">
             <span className="mb-1 flex items-center gap-1.5 font-bold text-[var(--ink-2)]"><BookOpenCheck size={13} /> Accounting rule</span>
             Every operative section needs at least one rule that cites it. Every non-operative section needs a written disposition: definition, procedural, or out of scope.
           </div>
@@ -205,7 +205,7 @@ export function WordingView() {
               ))}
             </div>
             <span className="inline-flex items-center gap-1.5 text-[10.5px] font-semibold text-[var(--muted)]">
-              <span className="inline-block h-2.5 w-5 rounded-sm bg-[rgba(217,164,65,.34)]" /> cited verbatim by a compiled rule
+              <span className="inline-block h-2.5 w-5 rounded-sm bg-amber-500/40" /> cited verbatim by a compiled rule
             </span>
           </div>
 
@@ -238,9 +238,9 @@ export function WordingView() {
                             href={`/workspace/rules#${rule.id}`}
                             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] bg-white/[0.035] px-2 py-1 font-mono text-[10.5px] font-semibold text-[var(--ink-2)] transition-colors hover:border-[var(--green-2)] hover:text-[var(--green)]"
                           >
-                            <span className={`h-1.5 w-1.5 rounded-full ${rule.origin === "decision" ? "bg-[var(--gold-2)]" : rule.stage === "grant" ? "bg-[var(--green)]" : rule.stage === "exclude" ? "bg-rose-400" : "bg-[var(--blue)]"}`} />
+                            <span className={`h-1.5 w-1.5 rounded-full ${rule.origin === "decision" ? "bg-[var(--gold-2)]" : rule.stage === "grant" ? "bg-[var(--green)]" : rule.stage === "exclude" ? "bg-rose-500" : "bg-[var(--blue)]"}`} />
                             {rule.id}
-                            {decisionId && <span className="rounded bg-[var(--gold-bg)] px-1 text-[9px] font-bold text-amber-300">decision</span>}
+                            {decisionId && <span className="rounded bg-[var(--gold-bg)] px-1 text-[9px] font-bold text-amber-600">decision</span>}
                           </Link>
                         ))}
                       </div>
@@ -260,7 +260,7 @@ export function WordingView() {
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] bg-[var(--card-2)] px-5 py-3.5 text-[11.5px] text-[var(--muted)] sm:px-7">
             <span className="inline-flex items-center gap-1.5"><FileText size={13} /> Harbor wording is synthetic and authored for this hackathon build.</span>
-            <Link href="/workspace/rules" className="inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-white/90">
+            <Link href="/workspace/rules" className="inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-zinc-950">
               See how these sections compile <ArrowRight size={13} />
             </Link>
           </div>

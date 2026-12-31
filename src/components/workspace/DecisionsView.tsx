@@ -111,7 +111,7 @@ export function DecisionsView() {
       <div className="card-flat mb-6 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <div className="flex items-center gap-2">
-            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${openCount > 0 ? "bg-[var(--gold-bg)] text-amber-300" : "bg-[var(--mint)] text-emerald-300"}`}>
+            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${openCount > 0 ? "bg-[var(--gold-bg)] text-amber-600" : "bg-[var(--mint)] text-emerald-600"}`}>
               <Gavel size={15} />
             </span>
             <div className="leading-tight">
@@ -160,7 +160,7 @@ export function DecisionsView() {
       {openCount === 0 && (
         <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-[var(--mint-line)] bg-[var(--mint)]/60 p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-300" />
+            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-600" />
             <div>
               <p className="font-display text-[21px] font-medium leading-tight text-[var(--ink)]">Every contested wording now has a recorded reading.</p>
               <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
@@ -174,7 +174,7 @@ export function DecisionsView() {
         </div>
       )}
 
-      <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[var(--line)] bg-white/[0.03] px-4 py-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
+      <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[var(--line)] bg-zinc-50 px-4 py-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
         <Info size={14} className="mt-0.5 shrink-0 text-[var(--faint)]" />
         <p>
           A decision is an interpretation of <em>this synthetic demo wording</em>, not legal advice or a coverage opinion. In production, decision records are written to durable storage (libSQL/Turso) with reviewer identity and timestamp, and every certificate carries the decision digest.
@@ -259,7 +259,7 @@ function AmbiguityCard({
       {/* top strip */}
       <div className="flex flex-col gap-3 border-b border-[var(--line)] bg-[linear-gradient(155deg,rgba(52,211,153,.09),rgba(255,255,255,.015))] px-5 py-5 sm:px-7">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-300/25 bg-emerald-300/15 font-mono text-[10.5px] font-bold text-emerald-200">{index + 1}</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-600/25 bg-emerald-600/15 font-mono text-[10.5px] font-bold text-emerald-700">{index + 1}</span>
           {isResolved ? (
             <span className="pill pill-green"><CheckCircle2 size={11} /> Reading recorded · {resolvedOption?.label}</span>
           ) : (
@@ -291,8 +291,8 @@ function AmbiguityCard({
 
           {/* why it matters */}
           <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--gold-line)] bg-[var(--gold-bg)]/70 px-4 py-3">
-            <Scale size={15} className="mt-0.5 shrink-0 text-amber-300" />
-            <p className="text-[12.5px] leading-relaxed text-amber-200/85"><span className="font-bold">Why it matters:</span> {amb.whyItMatters}</p>
+            <Scale size={15} className="mt-0.5 shrink-0 text-amber-600" />
+            <p className="text-[12.5px] leading-relaxed text-amber-700/85"><span className="font-bold">Why it matters:</span> {amb.whyItMatters}</p>
           </div>
 
           {/* resolved view */}
@@ -387,7 +387,7 @@ function AmbiguityCard({
                   {selected && (
                     <button
                       type="button"
-                      className="text-[11px] font-bold text-[var(--green)] hover:text-white/90"
+                      className="text-[11px] font-bold text-[var(--green)] hover:text-zinc-950"
                       onClick={() => setRationale(SUGGESTED_RATIONALE[`${amb.id}:${selected}`] ?? "")}
                     >
                       Use suggested wording
@@ -440,7 +440,7 @@ function AmbiguityCard({
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-lg bg-[var(--paper)] px-2 py-2">
-                <p className="font-mono text-[14px] font-bold text-emerald-300">{data.baseBook.counts.covered}</p>
+                <p className="font-mono text-[14px] font-bold text-emerald-600">{data.baseBook.counts.covered}</p>
                 <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Covered</p>
               </div>
               <div className="rounded-lg bg-[var(--paper)] px-2 py-2">
@@ -448,8 +448,8 @@ function AmbiguityCard({
                 <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Denied</p>
               </div>
               <div className="rounded-lg bg-[var(--gold-bg)] px-2 py-2">
-                <p className="font-mono text-[14px] font-bold text-amber-300">{data.baseBook.counts.needs_review}</p>
-                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-amber-300">Review</p>
+                <p className="font-mono text-[14px] font-bold text-amber-600">{data.baseBook.counts.needs_review}</p>
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-amber-600">Review</p>
               </div>
             </div>
             <p className="mt-2.5 text-[11px] leading-snug text-[var(--muted)]">
@@ -482,10 +482,10 @@ function AmbiguityCard({
           </div>
 
           {selectedImpact && (
-            <div className="mt-3 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.08] p-3.5 text-[11.5px] leading-relaxed text-slate-300">
-              <span className="block text-[9.5px] font-bold uppercase tracking-[0.13em] text-emerald-300">Selected reading</span>
-              <span className="mt-1 block font-bold text-white">{amb.options.find((o) => o.id === selected)?.label}</span>
-              Would pay <span className="font-mono font-bold text-amber-300">{usd(selectedImpact.paid)}</span> across the book ({selectedImpact.deltaVsOpen >= 0 ? "+" : "−"}{usd(Math.abs(selectedImpact.deltaVsOpen))} vs leaving the question open).
+            <div className="mt-3 rounded-xl border border-emerald-600/20 bg-emerald-600/[0.08] p-3.5 text-[11.5px] leading-relaxed text-zinc-700">
+              <span className="block text-[9.5px] font-bold uppercase tracking-[0.13em] text-emerald-600">Selected reading</span>
+              <span className="mt-1 block font-bold text-zinc-950">{amb.options.find((o) => o.id === selected)?.label}</span>
+              Would pay <span className="font-mono font-bold text-amber-600">{usd(selectedImpact.paid)}</span> across the book ({selectedImpact.deltaVsOpen >= 0 ? "+" : "−"}{usd(Math.abs(selectedImpact.deltaVsOpen))} vs leaving the question open).
             </div>
           )}
         </aside>

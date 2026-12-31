@@ -23,7 +23,7 @@ import type { Rule } from "@/core/types";
 
 const STAGE_META: Record<Rule["stage"], { label: string; cls: string; bar: string; Icon: React.ComponentType<{ size?: number }> }> = {
   grant: { label: "Grant", cls: "pill-green", bar: "bg-[var(--green)]", Icon: ShieldCheck },
-  exclude: { label: "Exclusion", cls: "pill-red", bar: "bg-rose-400", Icon: Ban },
+  exclude: { label: "Exclusion", cls: "pill-red", bar: "bg-rose-500", Icon: Ban },
   limit: { label: "Limit", cls: "pill-amber", bar: "bg-[var(--gold-2)]", Icon: Gauge },
   override: { label: "Override", cls: "pill-blue", bar: "bg-[var(--blue)]", Icon: Repeat },
 };
@@ -263,7 +263,7 @@ export function RulesView() {
                                 </p>
                                 {record?.rationale && <p className="mt-1.5 border-t border-[var(--line)] pt-1.5 italic">“{record.rationale}”</p>}
                                 {!choice && (
-                                  <Link href={`/workspace/decisions?focus=${info.ambiguityId}`} className="mt-2 inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-white/90">
+                                  <Link href={`/workspace/decisions?focus=${info.ambiguityId}`} className="mt-2 inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-zinc-950">
                                     Review this decision <ArrowRight size={12} />
                                   </Link>
                                 )}

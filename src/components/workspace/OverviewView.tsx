@@ -201,7 +201,7 @@ export function OverviewView() {
               })}
 
               {openCount === 0 && (
-                <div className="flex items-center gap-3 bg-[var(--mint)]/40 px-5 py-4 text-[12.5px] font-semibold text-emerald-300">
+                <div className="flex items-center gap-3 bg-[var(--mint)]/40 px-5 py-4 text-[12.5px] font-semibold text-emerald-600">
                   <CheckCircle2 size={16} /> Every ambiguity has a recorded reading. The bundle is fully deterministic across the book.
                   <Link href="/workspace/certificate" className="ml-auto link-underline">Open certificate →</Link>
                 </div>
@@ -243,14 +243,14 @@ export function OverviewView() {
 
               {/* Stacked bar */}
               <div className="mt-5">
-                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-zinc-100">
                   <div className="bg-[var(--green-2)]" style={{ width: `${(book.counts.covered / book.total) * 100}%` }} title="Covered" />
-                  <div className="bg-slate-500" style={{ width: `${(book.counts.denied / book.total) * 100}%` }} title="Denied" />
+                  <div className="bg-zinc-400" style={{ width: `${(book.counts.denied / book.total) * 100}%` }} title="Denied" />
                   <div className="bg-[var(--gold-2)]" style={{ width: `${(book.counts.needs_review / book.total) * 100}%` }} title="Needs review" />
                 </div>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-semibold text-[var(--muted)]">
                   <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[var(--green-2)]" /> Covered {book.counts.covered}</span>
-                  <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-slate-500" /> Denied {book.counts.denied}</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-zinc-400" /> Denied {book.counts.denied}</span>
                   <span className="inline-flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[var(--gold-2)]" /> Needs review {book.counts.needs_review}</span>
                   <span className="ml-auto font-mono text-[10px] text-[var(--faint)]">120 claims · {composed.version.split("+")[0]}</span>
                 </div>
@@ -280,7 +280,7 @@ export function OverviewView() {
                             <span className={`pill ${TONE_BADGE[row.explanation.kind] ?? "pill-neutral"}`}>{row.explanation.title}</span>
                           </td>
                           <td className="text-right font-mono text-[11.5px] font-bold text-[var(--ink)] tnum">
-                            {row.result.decision === "needs_review" ? <span className="text-amber-300">review · {usd(0)}</span> : row.result.decision === "denied" ? "denied" : usd(row.result.payout)}
+                            {row.result.decision === "needs_review" ? <span className="text-amber-600">review · {usd(0)}</span> : row.result.decision === "denied" ? "denied" : usd(row.result.payout)}
                           </td>
                           <td className="text-right font-mono text-[11.5px] text-[var(--muted)] tnum">{row.legacy.decision === "paid" ? usd(row.legacy.payout) : "denied"}</td>
                         </tr>
@@ -317,7 +317,7 @@ export function OverviewView() {
               ))}
             </div>
             <div className="border-t border-[var(--line)] px-5 py-3">
-              <Link href="/workspace/compile" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--green)] hover:text-white/90">
+              <Link href="/workspace/compile" className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--green)] hover:text-zinc-950">
                 Inspect the compile run <ArrowRight size={13} />
               </Link>
             </div>
@@ -329,14 +329,14 @@ export function OverviewView() {
             <div className="p-5">
               <div className="flex h-3 w-full gap-0.5 overflow-hidden rounded-full">
                 <div className="bg-[var(--green)]" style={{ width: `${(stageCounts.grant / totalRules) * 100}%` }} title={`${stageCounts.grant} grants`} />
-                <div className="bg-rose-400" style={{ width: `${(stageCounts.exclude / totalRules) * 100}%` }} title={`${stageCounts.exclude} exclusions`} />
+                <div className="bg-rose-500" style={{ width: `${(stageCounts.exclude / totalRules) * 100}%` }} title={`${stageCounts.exclude} exclusions`} />
                 <div className="bg-[var(--gold-2)]" style={{ width: `${(stageCounts.limit / totalRules) * 100}%` }} title={`${stageCounts.limit} limits`} />
                 <div className="bg-[var(--blue)]" style={{ width: `${(stageCounts.override / totalRules) * 100}%` }} title={`${stageCounts.override} overrides`} />
               </div>
               <div className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 text-[12px]">
                 {[
                   { label: "Grants", count: stageCounts.grant, color: "bg-[var(--green)]", hint: "Coverage activated" },
-                  { label: "Exclusions", count: stageCounts.exclude, color: "bg-rose-400", hint: "Defeats an active grant" },
+                  { label: "Exclusions", count: stageCounts.exclude, color: "bg-rose-500", hint: "Defeats an active grant" },
                   { label: "Limits", count: stageCounts.limit, color: "bg-[var(--gold-2)]", hint: "Caps grant before deductible" },
                   { label: "Overrides", count: stageCounts.override, color: "bg-[var(--blue)]", hint: "Neutralises exclusions" },
                 ].map((s) => (
@@ -355,7 +355,7 @@ export function OverviewView() {
                 <span className="text-[var(--muted)]">Decision-armed</span>
                 <span className="font-mono font-bold text-[var(--ink-2)]">4 rules</span>
               </div>
-              <Link href="/workspace/rules" className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--green)] hover:text-white/90">
+              <Link href="/workspace/rules" className="mt-4 inline-flex items-center gap-1.5 text-[12px] font-bold text-[var(--green)] hover:text-zinc-950">
                 Read the rulebook <ArrowRight size={13} />
               </Link>
             </div>
@@ -372,7 +372,7 @@ export function OverviewView() {
               <ol className="space-y-1">
                 {AGENTS.map((agent, i) => (
                   <li key={agent.id} className="flex items-center gap-3 rounded-lg px-2 py-1.5">
-                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold ${i === 2 || i === 4 ? "bg-emerald-300/15 text-emerald-200" : "bg-[var(--gold-bg)] text-amber-300"}`}>
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[10px] font-extrabold ${i === 2 || i === 4 ? "bg-emerald-600/15 text-emerald-700" : "bg-[var(--gold-bg)] text-amber-600"}`}>
                       {i + 1}
                     </span>
                     <div className="min-w-0 flex-1 leading-tight">
@@ -383,7 +383,7 @@ export function OverviewView() {
                 ))}
               </ol>
               <p className="mt-2 px-2 text-[11px] leading-relaxed text-[var(--muted)]">
-                Latest recorded run: {adversary.mutation.killed}/{adversary.mutation.total} mutants killed, 6/6 gates passed. <Link href="/workspace/compile" className="font-bold text-[var(--green)] hover:text-white/90">Open compile run →</Link>
+                Latest recorded run: {adversary.mutation.killed}/{adversary.mutation.total} mutants killed, 6/6 gates passed. <Link href="/workspace/compile" className="font-bold text-[var(--green)] hover:text-zinc-950">Open compile run →</Link>
               </p>
             </div>
           </section>

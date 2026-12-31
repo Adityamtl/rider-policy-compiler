@@ -210,12 +210,12 @@ export function CounterexamplesView() {
                     </div>
                   )}
                   {preset && (
-                    <Link href={`/workspace/simulator?preset=${preset}`} className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-white/90">
+                    <Link href={`/workspace/simulator?preset=${preset}`} className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-zinc-950">
                       Open in simulator <ArrowUpRight size={13} />
                     </Link>
                   )}
                   {f.status === "decision_required" && f.witnessClaimId && !preset && (
-                    <Link href="/workspace/decisions" className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-white/90">
+                    <Link href="/workspace/decisions" className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-zinc-950">
                       Review decision <ArrowRight size={13} />
                     </Link>
                   )}
@@ -266,7 +266,7 @@ export function CounterexamplesView() {
                     <td>
                       {g.decisions && Object.keys(g.decisions).length > 0 ? (
                         Object.entries(g.decisions).map(([k, v]) => (
-                          <span key={k} className="mb-1 flex w-fit items-center rounded-md border border-[var(--gold-line)] bg-[var(--gold-bg)] px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
+                          <span key={k} className="mb-1 flex w-fit items-center rounded-md border border-[var(--gold-line)] bg-[var(--gold-bg)] px-1.5 py-0.5 font-mono text-[10px] text-amber-600">
                             {k.replace("amb-", "")} = {v}
                           </span>
                         ))

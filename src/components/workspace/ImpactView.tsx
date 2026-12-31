@@ -209,8 +209,8 @@ export function ImpactView() {
                     <span className="font-semibold text-[var(--muted)]">Baseline · certified levers</span>
                     <span className="font-mono font-bold text-[var(--ink-2)] tnum">{usd(sandbox.paidBefore)}</span>
                   </div>
-                  <div className="h-7 w-full overflow-hidden rounded-lg bg-white/[0.06]">
-                    <div className="h-full rounded-lg bg-slate-500 transition-all duration-300" style={{ width: `${Math.max(2, (sandbox.paidBefore / maxPayout) * 100)}%` }} />
+                  <div className="h-7 w-full overflow-hidden rounded-lg bg-zinc-100">
+                    <div className="h-full rounded-lg bg-zinc-400 transition-all duration-300" style={{ width: `${Math.max(2, (sandbox.paidBefore / maxPayout) * 100)}%` }} />
                   </div>
                 </div>
                 <div>
@@ -218,8 +218,8 @@ export function ImpactView() {
                     <span className="font-semibold text-[var(--ink)]">Sandbox · {activeKeys.length ? `${activeKeys.length} lever${activeKeys.length === 1 ? "" : "s"} moved` : "no levers moved"}</span>
                     <span className={`font-mono font-bold tnum ${sandbox.deltaPaid > 0 ? "text-[var(--red)]" : sandbox.deltaPaid < 0 ? "text-[var(--green)]" : "text-[var(--ink-2)]"}`}>{usd(sandbox.paidAfter)}</span>
                   </div>
-                  <div className="h-7 w-full overflow-hidden rounded-lg bg-white/[0.06]">
-                    <div className={`h-full rounded-lg transition-all duration-300 ${sandbox.deltaPaid > 0 ? "bg-rose-400" : sandbox.deltaPaid < 0 ? "bg-[var(--green)]" : "bg-[var(--ink-2)]"}`} style={{ width: `${Math.max(2, (sandbox.paidAfter / maxPayout) * 100)}%` }} />
+                  <div className="h-7 w-full overflow-hidden rounded-lg bg-zinc-100">
+                    <div className={`h-full rounded-lg transition-all duration-300 ${sandbox.deltaPaid > 0 ? "bg-rose-500" : sandbox.deltaPaid < 0 ? "bg-[var(--green)]" : "bg-[var(--ink-2)]"}`} style={{ width: `${Math.max(2, (sandbox.paidAfter / maxPayout) * 100)}%` }} />
                   </div>
                 </div>
               </div>
@@ -290,11 +290,11 @@ export function ImpactView() {
                       <div className="space-y-1.5">
                         <div className="flex items-center gap-2">
                           <span className="w-[76px] shrink-0 text-right font-mono text-[10px] text-[var(--faint)] tnum">{usd(m.before.payout)}</span>
-                          <div className="h-1.5 flex-1 rounded-full bg-white/[0.08]"><div className="h-full rounded-full bg-slate-500" style={{ width: `${Math.min(100, (m.before.payout / maxMover) * 100)}%` }} /></div>
+                          <div className="h-1.5 flex-1 rounded-full bg-zinc-100"><div className="h-full rounded-full bg-zinc-400" style={{ width: `${Math.min(100, (m.before.payout / maxMover) * 100)}%` }} /></div>
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="w-[76px] shrink-0 text-right font-mono text-[10px] font-bold text-[var(--ink)] tnum">{usd(m.after.payout)}</span>
-                          <div className="h-2 flex-1 rounded-full bg-white/[0.08]"><div className={`h-full rounded-full ${m.delta > 0 ? "bg-rose-400" : m.delta < 0 ? "bg-[var(--green)]" : "bg-[var(--blue)]"}`} style={{ width: `${Math.min(100, (m.after.payout / maxMover) * 100)}%` }} /></div>
+                          <div className="h-2 flex-1 rounded-full bg-zinc-100"><div className={`h-full rounded-full ${m.delta > 0 ? "bg-rose-500" : m.delta < 0 ? "bg-[var(--green)]" : "bg-[var(--blue)]"}`} style={{ width: `${Math.min(100, (m.after.payout / maxMover) * 100)}%` }} /></div>
                         </div>
                       </div>
                       <div className="text-left sm:text-right">
@@ -309,13 +309,13 @@ export function ImpactView() {
             )}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] bg-[var(--card-2)] px-5 py-3 text-[11px] text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5"><Info size={12} /> Re-priced in-process by the same kernel that answers the API.</span>
-              <Link href="/workspace/simulator" className="inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-white/90">
+              <Link href="/workspace/simulator" className="inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-zinc-950">
                 Inspect a claim under these levers <ArrowRight size={12} />
               </Link>
             </div>
           </section>
 
-          <div className="flex items-start gap-2.5 rounded-xl border border-[var(--line)] bg-white/[0.03] px-4 py-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
+          <div className="flex items-start gap-2.5 rounded-xl border border-[var(--line)] bg-zinc-50 px-4 py-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
             <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[var(--green)]" />
             <p>This sandbox is the same loop a pricing or product team would run before filing a change: move the lever, see every claim it touches, then decide whether the reading belongs in the certified bundle. The simulator picks up these levers automatically while they are active.</p>
           </div>

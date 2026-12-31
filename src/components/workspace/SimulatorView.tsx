@@ -324,7 +324,7 @@ function roleStyles(role: string) {
     case "grant":
       return { dot: "bg-[var(--green)]", pill: "pill-green", label: "Grant" };
     case "exclude":
-      return { dot: "bg-rose-400", pill: "pill-red", label: "Exclusion" };
+      return { dot: "bg-rose-500", pill: "pill-red", label: "Exclusion" };
     case "neutralized":
       return { dot: "bg-[var(--gold-2)]", pill: "pill-amber", label: "Neutralised" };
     case "limit":
@@ -401,10 +401,10 @@ export function SimulatorView() {
 
   const tone =
     result.decision === "covered"
-      ? { badge: "pill-green", amount: "text-[var(--green)]", glow: "from-emerald-400/[0.14]", icon: <CheckCircle2 size={20} /> }
+      ? { badge: "pill-green", amount: "text-[var(--green)]", glow: "from-emerald-500/[0.14]", icon: <CheckCircle2 size={20} /> }
       : result.decision === "denied"
-        ? { badge: "pill-red", amount: "text-[var(--red)]", glow: "from-rose-400/[0.12]", icon: <XCircle size={20} /> }
-        : { badge: "pill-amber", amount: "text-amber-300", glow: "from-amber-300/[0.16]", icon: <FileWarning size={20} /> };
+        ? { badge: "pill-red", amount: "text-[var(--red)]", glow: "from-rose-500/[0.12]", icon: <XCircle size={20} /> }
+        : { badge: "pill-amber", amount: "text-amber-600", glow: "from-amber-600/[0.16]", icon: <FileWarning size={20} /> };
 
   const g = result.appliedGrant;
   const formula =
@@ -453,16 +453,16 @@ export function SimulatorView() {
                 onClick={() => applyPreset(p)}
                 className={`w-[212px] shrink-0 rounded-xl border px-3.5 py-3 text-left transition-all ${
                   active
-                    ? "border-emerald-300/45 bg-emerald-300/[0.09] text-white shadow-[0_0_0_1px_rgba(52,211,153,.15),0_18px_40px_-24px_rgba(52,211,153,.4)]"
-                    : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--line-strong)] hover:bg-white/[0.06]"
+                    ? "border-emerald-600/45 bg-emerald-600/[0.09] text-zinc-950 shadow-[0_0_0_1px_rgba(5,150,105,0.25)]"
+                    : "border-[var(--line)] bg-[var(--card)] hover:border-[var(--line-strong)] hover:bg-zinc-100"
                 }`}
                 aria-pressed={active}
               >
-                <span className={`inline-block rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.08em] ${active ? "bg-white/10 text-[#c9e6d7]" : p.tag === "Ambiguity witness" ? "bg-[var(--gold-bg)] text-amber-300" : "bg-[var(--paper)] text-[var(--muted)]"}`}>
+                <span className={`inline-block rounded-full px-2 py-0.5 text-[9.5px] font-extrabold uppercase tracking-[0.08em] ${active ? "bg-zinc-100 text-emerald-700" : p.tag === "Ambiguity witness" ? "bg-[var(--gold-bg)] text-amber-600" : "bg-[var(--paper)] text-[var(--muted)]"}`}>
                   {p.tag}
                 </span>
-                <span className={`mt-2 block text-[12.5px] font-bold leading-snug ${active ? "text-[#fbf8f1]" : "text-[var(--ink)]"}`}>{p.title}</span>
-                <span className={`mt-1 block text-[10.5px] leading-snug ${active ? "text-[#eae4d7]/60" : "text-[var(--muted)]"}`}>{p.blurb}</span>
+                <span className={`mt-2 block text-[12.5px] font-bold leading-snug ${active ? "text-zinc-950" : "text-[var(--ink)]"}`}>{p.title}</span>
+                <span className={`mt-1 block text-[10.5px] leading-snug ${active ? "text-zinc-500" : "text-[var(--muted)]"}`}>{p.blurb}</span>
               </button>
             );
           })}
@@ -481,7 +481,7 @@ export function SimulatorView() {
           </div>
 
           {leversActive && (
-            <div className="flex items-start gap-2.5 border-b border-[var(--gold-line)] bg-[var(--gold-bg)] px-5 py-3 text-[11.5px] leading-snug text-amber-200/85">
+            <div className="flex items-start gap-2.5 border-b border-[var(--gold-line)] bg-[var(--gold-bg)] px-5 py-3 text-[11.5px] leading-snug text-amber-700/85">
               <SlidersHorizontal size={14} className="mt-0.5 shrink-0" />
               <div className="flex-1">
                 <span className="font-bold">Impact Studio levers are active.</span> Payouts here reflect your sandbox rewrite, not the certified bundle.
@@ -512,7 +512,7 @@ export function SimulatorView() {
                       className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all ${on ? "border-[var(--green)] bg-[var(--mint)]/55" : "border-[var(--line)] bg-white/[0.035] hover:border-[var(--line-strong)]"}`}
                       aria-pressed={on}
                     >
-                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold ${on ? "bg-[var(--green)] text-[#f7f3e9]" : "bg-[var(--paper)] text-[var(--ink-2)]"}`}>{e.code}</span>
+                      <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg font-mono text-[11px] font-bold ${on ? "bg-[var(--green)] text-white" : "bg-[var(--paper)] text-[var(--ink-2)]"}`}>{e.code}</span>
                       <span className="min-w-0 flex-1 leading-tight">
                         <span className="block text-[12.5px] font-bold text-[var(--ink)]">{e.label}</span>
                         <span className="block text-[10.5px] text-[var(--muted)]">{e.hint}</span>
@@ -620,7 +620,7 @@ export function SimulatorView() {
             <div className="relative grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_230px]">
               <div className="min-w-0">
                 <div className="flex items-start gap-3">
-                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${result.decision === "covered" ? "bg-[var(--mint)] text-emerald-300" : result.decision === "denied" ? "bg-[var(--red-bg)] text-[var(--red)]" : "bg-[var(--gold-bg)] text-amber-300"}`}>
+                  <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${result.decision === "covered" ? "bg-[var(--mint)] text-emerald-600" : result.decision === "denied" ? "bg-[var(--red-bg)] text-[var(--red)]" : "bg-[var(--gold-bg)] text-amber-600"}`}>
                     {tone.icon}
                   </span>
                   <div className="min-w-0">
@@ -663,16 +663,16 @@ export function SimulatorView() {
                 {result.ambiguity && (
                   <div className="mt-4 rounded-xl border border-[var(--gold-line)] bg-[var(--gold-bg)] p-4">
                     <div className="flex items-center gap-2">
-                      <CircleAlert size={14} className="text-amber-300" />
-                      <span className="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-amber-300">Ambiguity gate fired · {result.ambiguity.id}</span>
+                      <CircleAlert size={14} className="text-amber-600" />
+                      <span className="text-[10.5px] font-extrabold uppercase tracking-[0.12em] text-amber-600">Ambiguity gate fired · {result.ambiguity.id}</span>
                     </div>
                     <p className="mt-1.5 text-[13px] font-bold leading-snug text-[var(--ink)]">{result.ambiguity.title}</p>
-                    <p className="mt-1 text-[12px] leading-relaxed text-amber-200/85">{result.ambiguity.question}</p>
+                    <p className="mt-1 text-[12px] leading-relaxed text-amber-700/85">{result.ambiguity.question}</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       <Link href={`/workspace/decisions?focus=${result.ambiguity.id}`} className="btn btn-primary btn-sm">
                         <Gavel size={13} /> Record a reading <ArrowRight size={12} />
                       </Link>
-                      <span className="inline-flex items-center text-[11px] font-semibold text-amber-300">Payout stays $0 until Product Counsel decides.</span>
+                      <span className="inline-flex items-center text-[11px] font-semibold text-amber-600">Payout stays $0 until Product Counsel decides.</span>
                     </div>
                   </div>
                 )}
@@ -764,7 +764,7 @@ export function SimulatorView() {
             {result.decision === "needs_review" ? (
               <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-3 rounded-xl border border-dashed border-[var(--gold-line)] bg-[var(--gold-bg)]/60 p-4">
-                  <Gavel size={16} className="mt-0.5 shrink-0 text-amber-300" />
+                  <Gavel size={16} className="mt-0.5 shrink-0 text-amber-600" />
                   <div>
                     <p className="text-[12.5px] font-bold text-[var(--ink)]">Step 1 of the kernel is the ambiguity gate.</p>
                     <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted)]">
