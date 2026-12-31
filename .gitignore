@@ -6,6 +6,10 @@ data
 .env
 .env.local
 .env*.local
+.env.production
+.env.development
+.env.test
+!.env.example
 .DS_Store
 next-env.d.ts
 tsconfig.tsbuildinfo
