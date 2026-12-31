@@ -3,36 +3,36 @@ export default function WorkspaceLoading() {
     <div className="page-wrap" role="status" aria-live="polite" aria-label="Loading workspace view">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div className="w-full max-w-xl space-y-3">
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-36" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-9 w-[min(100%,28rem)]" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-full" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-4/5" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-36" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-9 w-[min(100%,28rem)]" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-full" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-4/5" />
         </div>
-        <div className="animate-pulse rounded-md bg-white/[0.06] hidden h-9 w-36 sm:block" />
+        <div className="animate-pulse rounded-md bg-zinc-100 hidden h-9 w-36 sm:block" />
       </div>
       <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {[0, 1, 2, 3].map((i) => (
           <div key={i} className="card-flat space-y-3 p-4">
-            <div className="animate-pulse rounded-md bg-white/[0.06] h-2.5 w-24" />
-            <div className="animate-pulse rounded-md bg-white/[0.06] h-8 w-20" />
-            <div className="animate-pulse rounded-md bg-white/[0.06] h-2.5 w-32" />
+            <div className="animate-pulse rounded-md bg-zinc-100 h-2.5 w-24" />
+            <div className="animate-pulse rounded-md bg-zinc-100 h-8 w-20" />
+            <div className="animate-pulse rounded-md bg-zinc-100 h-2.5 w-32" />
           </div>
         ))}
       </div>
       <div className="grid gap-4 lg:grid-cols-[1.35fr_.9fr]">
         <div className="card-flat space-y-4 p-5">
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-4 w-44" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-full" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-11/12" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-28 w-full" />
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-2/3" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-4 w-44" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-full" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-11/12" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-28 w-full" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-2/3" />
         </div>
         <div className="card-flat space-y-4 p-5">
-          <div className="animate-pulse rounded-md bg-white/[0.06] h-4 w-36" />
+          <div className="animate-pulse rounded-md bg-zinc-100 h-4 w-36" />
           {[0, 1, 2, 3, 4].map((i) => (
             <div key={i} className="flex items-center justify-between gap-3">
-              <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-32" />
-              <div className="animate-pulse rounded-md bg-white/[0.06] h-3 w-10" />
+              <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-32" />
+              <div className="animate-pulse rounded-md bg-zinc-100 h-3 w-10" />
             </div>
           ))}
         </div>
