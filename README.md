@@ -228,12 +228,12 @@ Add `"decisions": { "amb-vehicle-theft": "e2_controls" }` and the same claim ret
 | Layer | Choice |
 |---|---|
 | App | **Next.js 16.5** (App Router, route handlers, streaming), **React 19.3**, **TypeScript 7.1** (strict) |
-| Styling | **Tailwind CSS 4.3** plus a small hand-built design system in `globals.css` (warm paper, pine green, gold accents; Newsreader / Manrope / JetBrains Mono via self-hosted Fontsource) |
+| Styling | **Tailwind CSS 4.3** plus a hand-built dark "fintech observability" design system in `globals.css` (deep-slate surfaces, emerald→cyan accents, glass cards; **Geist** Sans/Mono; **motion** for hero and landing interactions) |
 | Validation | **Zod 4** for rule schema and API inputs |
 | Hashing | **@noble/hashes** SHA-256 over canonical JSON |
 | Persistence | **@libsql/client** for optional Turso/libSQL compile-run checkpoints; in-memory fallback |
 | Compile-time LLM | **Groq** OpenAI-compatible API: `openai/gpt-oss-120b` primary, `openai/gpt-oss-20b` fast fallback. Any OpenAI-compatible provider can be configured. |
-| Tests & tooling | **Vitest 5** (41 tests), **tsx**, **playwright-core** (browser E2E against local Chrome/Edge) |
+| Tests & tooling | **Vitest 5** (48 tests), **tsx**, **playwright-core** (browser E2E against local Chrome/Edge) |
 | Icons | **lucide-react** |
 
 ### Repository layout
@@ -273,7 +273,7 @@ rider/
 │  ├─ eval.ts               # Reproducible evaluation harness → docs/eval-report.json
 │  ├─ compile-replay.ts     # Re-run the live pipeline and re-record replay.json
 │  └─ e2e.mjs               # Browser E2E (40 assertions) against a running app
-├─ tests/core.test.ts       # 41 Vitest tests
+├─ tests/                   # 48 Vitest tests (core.test.ts + invariants.test.ts)
 ├─ docs/                    # Architecture, submission dossier, demo script, eval report, screenshots
 └─ .env.example
 ```
@@ -313,10 +313,10 @@ npm run dev                  # http://localhost:3000
 |---|---|
 | `npm run dev` | Start the Next.js dev server. |
 | `npm run build` / `npm start` | Production build and serve. |
-| `npm test` | Run 41 Vitest tests: 35 golden claims, bundle verification with and without decisions, citation lock, coverage, mutation score, book analysis, certificate digest properties. |
+| `npm test` | Run 48 Vitest tests: 35 golden claims, bundle verification with and without decisions, citation lock, coverage, mutation score, book analysis, certificate digest properties and engine invariants. |
 | `npm run eval` | Full evaluation harness. Prints the report and writes `docs/eval-report.json`. Exits non-zero if any headline check fails. |
 | `npm run typecheck` | `tsc --noEmit`. |
-| `npm run verify` | Run the full local/CI gate in order: typecheck, 41 tests, evaluation harness, production build. |
+| `npm run verify` | Run the full local/CI gate in order: typecheck, 48 tests, evaluation harness, production build. |
 | `npm run compile:replay` | Execute the six-agent pipeline live (requires a key in `.env.local`) and rewrite `src/agents/replay.json`. Without a key it records a deterministic-fallback run. |
 | `npm run test:e2e` | 40-assertion browser E2E (Playwright driving local Chrome/Edge headless) against `BASE_URL` (default `http://localhost:3000`). Start the app first. |
 
@@ -407,7 +407,8 @@ Rider is a hackathon proof of concept built around a **synthetic** policy. It is
   | @noble/hashes 2.5.1 | SHA-256 | MIT |
   | @libsql/client 0.18.0 | Turso/libSQL client | MIT |
   | lucide-react 1.97.0 | Icons | ISC |
-  | @fontsource-variable/newsreader, manrope, jetbrains-mono | Self-hosted fonts | OFL-1.1 |
+  | geist 1.10.0 | Self-hosted Geist Sans/Mono fonts | OFL-1.1 |
+  | motion 15.0.4 | Landing and hero animations | MIT |
   | Vitest 5.1.2 | Test runner (dev) | MIT |
   | tsx 4.23.18 | TypeScript runner (dev) | MIT |
   | playwright-core 1.66.1 | Browser E2E (dev, local Chrome) | Apache-2.0 |

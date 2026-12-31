@@ -547,7 +547,7 @@ The certificate is rendered on a print-optimised sheet (A4 `@page`) and exportab
 
 - **Next.js App Router**: marketing landing `/`; workspace `/workspace/*` under a client layout (`WorkspaceProvider` + `WorkspaceShell`) with sidebar groups Compile, Decide & test, Certify; mobile drawer with scrim.
 - **Views are client components** in `src/components/workspace/*`; pages are thin server components with metadata. The landing page is server-rendered and computes proof strip numbers from core at build time; `HeroDecision` is a client island evaluating a scheduled-camera claim live as the visitor toggles readings.
-- **Design system** in `src/app/globals.css`: CSS custom properties for warm paper, pine/mint greens, gold and red semantic tones; Newsreader (display serif with italic), Manrope (UI sans), JetBrains Mono (code/citations) self-hosted via Fontsource. Reusable classes for cards, pills, buttons, tables, segmented controls, forms, ranges, code blocks, citation chips and print.
+- **Design system** in `src/app/globals.css`: a dark "fintech observability" theme driven by CSS custom properties (deep-slate canvas, glass cards, emerald→cyan primary accent, amber/rose/blue semantic tones); Geist Sans and Geist Mono self-hosted through the `geist` package, with `motion` for landing and hero interactions. Reusable classes for cards, pills, buttons, tables, segmented controls, forms, ranges, code blocks, citation chips and print (the print sheet flips tokens back to a light paper palette so certificates print cleanly).
 - **Accessibility**: semantic headings, labels tied to inputs, `aria-pressed` on option toggles and preset cards, `aria-expanded`/`aria-controls` on disclosures, focus-visible rings, `prefers-reduced-motion` disables animations, colour choices meet contrast on paper backgrounds. Tables are horizontally scrollable on small screens; app shell adapts at 1023px and 700px.
 - **Print**: certificate page uses `@media print` and `@page A4` rules to hide chrome/sidebar/buttons and print the sheet.
 - **Responsive**: verified by Playwright at 1440×1000 desktop and 390×844 mobile (no horizontal overflow on all 10 pages).
@@ -559,7 +559,7 @@ The certificate is rendered on a print-optimised sheet (A4 `@page`) and exportab
 | Layer | Tool | Scope | Current result |
 |---|---|---|---|
 | Type safety | `tsc --noEmit` (strict) | Whole repo | pass |
-| Unit / integration | Vitest (`tests/core.test.ts`) | 35 golden claims + bundle verification open/decided + citation lock + clause accounting + 27 mutants + book analysis + certificate digest properties | 41 tests pass |
+| Unit / integration | Vitest (`tests/core.test.ts`, `tests/invariants.test.ts`) | 35 golden claims + bundle verification open/decided + citation lock + clause accounting + 27 mutants + book analysis + certificate digest properties + engine invariants | 48 tests pass |
 | Evaluation harness | `tsx scripts/eval.ts` | All headline metrics + writes `docs/eval-report.json` | all checks pass (see file) |
 | Browser E2E | `scripts/e2e.mjs` + playwright-core + local Chrome | 40 assertions: overview, decision recording, simulator presets/traces, sandbox levers, certificate digest/download/reload persistence, compile replay + runs history, console error check | 40 passed, 0 failed |
 | Mobile layout | Playwright script (dev-time) | 390×844 all 10 routes + menu open, overflow check | no overflow |
@@ -613,5 +613,5 @@ E2E requires the app running on `http://localhost:3000` (override with `BASE_URL
 - [`docs/eval-report.json`](eval-report.json) — machine-readable evaluation results
 - [`src/core/`](../src/core) — kernel and domain
 - [`src/agents/`](../src/agents) — compile pipeline and recorded replay
-- [`tests/core.test.ts`](../tests/core.test.ts) — 41 tests
+- [`tests/core.test.ts`](../tests/core.test.ts) — 41 tests; [`tests/invariants.test.ts`](../tests/invariants.test.ts) — 7 invariants (48 total)
 - [`scripts/eval.ts`](../scripts/eval.ts) — evaluation harness

@@ -97,7 +97,7 @@ The model does language work at compile time. Deterministic TypeScript does proo
   3. Building the deterministic kernel, rule DSL, citation/coverage/mutation verifiers, 35 golden cases, 120-claim seeded book and illustrative legacy baseline.
   4. Adding the six-agent compile pipeline with live Groq calls, schema validation and fallbacks; recording the passing replay.
   5. Building the full Next.js workspace and certificate, browser-testing 40 assertions, fuzzing layout at mobile width, and writing the evaluation harness.
-- **Stack:** Next.js 16.5 (App Router), React 19.3, TypeScript 7.1 (strict), Tailwind CSS 4.3, Zod 4, `@noble/hashes`, `@libsql/client`, lucide-react, Fontsource; Vitest, tsx, playwright-core; Groq `openai/gpt-oss-120b` and `openai/gpt-oss-20b` at compile time only.
+- **Stack:** Next.js 16.5 (App Router), React 19.3, TypeScript 7.1 (strict), Tailwind CSS 4.3, Zod 4, `@noble/hashes`, `@libsql/client`, lucide-react, Geist, motion; Vitest, tsx, playwright-core; Groq `openai/gpt-oss-120b` and `openai/gpt-oss-20b` at compile time only.
 - **AI assistance:** built with OpenCode as an AI coding agent; every artifact is verified by tests, type checks, evaluation harness, production build and browser E2E.
 
 ## 6. Challenges and what was learned
@@ -138,7 +138,7 @@ The model does language work at compile time. Deterministic TypeScript does proo
 
 ```bash
 npm install
-npm test                  # 41 tests pass
+npm test                  # 48 tests pass
 npm run eval              # prints the full report and rewrites docs/eval-report.json
 npm run typecheck         # clean
 npm run build             # production build
@@ -153,7 +153,7 @@ npm run compile:replay
 
 | Rubric criterion | Where to look |
 |---|---|
-| **Technical Architecture & Engineering Depth (35%)** | Deterministic kernel with typed predicate DSL and fail-closed overlap guard; 14 base + 4 decision-armed rules; citation lock, clause accounting, 35 golden claims, 27 mutants; six-agent pipeline with authority limits and deterministic fallbacks; SHA-256 certificate; Turso persistence option; `docs/ARCHITECTURE.md`; 41 tests. |
+| **Technical Architecture & Engineering Depth (35%)** | Deterministic kernel with typed predicate DSL and fail-closed overlap guard; 14 base + 4 decision-armed rules; citation lock, clause accounting, 35 golden claims, 27 mutants; six-agent pipeline with authority limits and deterministic fallbacks; SHA-256 certificate; Turso persistence option; `docs/ARCHITECTURE.md`; 48 tests. |
 | **Innovation & Originality (25%)** | Compiling contested wording into a first-class ambiguity gate with pre-compiled, versioned human resolution rules; mutation-tested rulebook; certificate of implementation fidelity; hard boundary between compile-time agents and a zero-LLM claim kernel. |
 | **Real-World Utility & Scalability (25%)** | A real problem for carriers/MGAs/TPAs; live simulator, Impact Studio re-pricing 120 claims, decision book impact; documented production path to durable decision register, SMT checks, admin-engine adapters and more lines; clear buyer and pricing direction. |
 | **Execution & Demo Clarity (15%)** | Deployed app works without keys; nine connected workspace views; live/recorded six-agent compile; reproducible `eval` report; 40-assertion E2E; demo video script; explicit scope and disclosures. |
@@ -161,7 +161,7 @@ npm run compile:replay
 ## 11. Required disclosures
 
 - **Original work / build window.** All application code, prompts, synthetic Harbor Renters 2026 wording, synthetic claims, legacy baseline, design and documentation were created during the Zyrelyx hackathon submission window (December 2026). No pre-existing application repo was reused.
-- **Third-party components.** Open-source packages (Next.js, React, TypeScript, Tailwind CSS, Zod, `@noble/hashes`, `@libsql/client`, lucide-react, Fontsource fonts, Vitest, tsx, playwright-core) are used unmodified under their licenses (MIT, Apache-2.0, ISC, OFL-1.1). A full table is in the [README](../README.md#hackathon-disclosures).
+- **Third-party components.** Open-source packages (Next.js, React, TypeScript, Tailwind CSS, Zod, `@noble/hashes`, `@libsql/client`, lucide-react, Geist fonts, motion, Vitest, tsx, playwright-core) are used unmodified under their licenses (MIT, Apache-2.0, ISC, OFL-1.1). A full table is in the [README](../README.md#hackathon-disclosures).
 - **LLM providers.** Groq hosts the open-weight models used at compile time (`openai/gpt-oss-120b` primary, `openai/gpt-oss-20b` fast fallback). No LLM is used at claim evaluation time. The project supports any OpenAI-compatible endpoint via configuration. No real user data is sent to any provider.
 - **AI coding assistance.** Built with OpenCode as an agentic pair-programmer; output verified by automated tests, type checking, build and browser E2E.
 - **Data.** Synthetic only. “Harbor Mutual Insurance Company” is fictional; all names, claims and events are generated. No real carrier, consumer or claims data is included.

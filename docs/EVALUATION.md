@@ -4,7 +4,7 @@ Rider's claims are backed by a reproducible harness, not a screenshot. Run:
 
 ```bash
 npm run eval          # prints the full report; rewrites docs/eval-report.json; exits non-zero on any failed headline check
-npm test              # 41 Vitest tests, including the 35 golden claims
+npm test              # 48 Vitest tests, including the 35 golden claims
 npm run verify        # typecheck + tests + eval + production build (same order as CI)
 ```
 

@@ -41,7 +41,7 @@ Secrets rules:
 ```bash
 npm ci
 npm run dev                 # http://localhost:3000
-npm run verify              # typecheck + 41 tests + eval + production build
+npm run verify              # typecheck + 48 tests + eval + production build
 ```
 
 Browser E2E:
