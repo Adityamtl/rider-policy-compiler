@@ -171,7 +171,7 @@ npm run compile:replay
 
 ## 12. Walkthrough video
 
-**<https://youtu.be/oCL3c8ALx5I>** · 5:35 · 1080p · public YouTube.
+**<https://youtu.be/oCL3c8ALx5I>** · 5:35 · 1080p · public YouTube · [timestamped transcript](TRANSCRIPT.md).
 
 | Time | Scene |
 |---|---|

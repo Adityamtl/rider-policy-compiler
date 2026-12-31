@@ -10,6 +10,7 @@ Built for the **Zyrelyx Global AI Hackathon 2026** (Dec 31, 2026 deadline).
 |---|---|
 | **Live app** | **<https://rider-phi-ebon.vercel.app>** · production on Vercel |
 | **Walkthrough video** | **[Watch the 5:35 technical walkthrough on YouTube](https://youtu.be/oCL3c8ALx5I)** — live six-agent compile, human decisions, claims simulator, certificate |
+| **Video transcript** | [`docs/TRANSCRIPT.md`](docs/TRANSCRIPT.md) — timestamped narration aligned to the published edit |
 | **Architecture deep-dive** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | **Demo script / shot list** | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
 | **Reproducible evaluation** | [`npm run eval`](scripts/eval.ts) → [`docs/eval-report.json`](docs/eval-report.json) |
