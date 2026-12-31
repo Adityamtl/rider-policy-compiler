@@ -1,31 +1,30 @@
 import { ShieldCheck } from "lucide-react";
 
-export function BrandMark({ size = 34, tone = "light" }: { size?: number; tone?: "light" | "dark" }) {
-  const bg = tone === "light" ? "#F7F3E9" : "#1E6B52";
-  const fg = tone === "light" ? "#0E2A21" : "#F7F3E9";
+export function BrandMark({ size = 34 }: { size?: number; tone?: "light" | "dark" }) {
   return (
     <span
-      className="inline-flex items-center justify-center rounded-[10px] shrink-0"
-      style={{ width: size, height: size, background: bg, color: fg, boxShadow: "inset 0 0 0 1px rgba(14,42,33,.08)" }}
+      className="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-gradient-to-br from-emerald-300 via-emerald-400 to-cyan-400 text-[#03130f] shadow-[0_10px_28px_-12px_rgba(52,211,153,.85),inset_0_1px_0_rgba(255,255,255,.55)]"
+      style={{ width: size, height: size }}
       aria-hidden
     >
-      <ShieldCheck size={Math.round(size * 0.58)} strokeWidth={2.2} />
+      <ShieldCheck size={Math.round(size * 0.58)} strokeWidth={2.3} />
     </span>
   );
 }
 
-export function BrandLockup({ tone = "dark", compact = false }: { tone?: "light" | "dark"; compact?: boolean }) {
-  const text = tone === "light" ? "#F7F3E9" : "#0E2A21";
-  const sub = tone === "light" ? "rgba(247,243,233,.52)" : "#6B766E";
+export function BrandLockup({ compact = false }: { tone?: "light" | "dark"; compact?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <BrandMark size={compact ? 30 : 34} tone={tone} />
+      <BrandMark size={compact ? 30 : 34} />
       <span className="leading-none">
-        <span className="block font-display font-semibold tracking-[-0.02em]" style={{ color: text, fontSize: compact ? 20 : 23 }}>
+        <span
+          className="font-display block font-semibold tracking-[-0.03em] text-white"
+          style={{ fontSize: compact ? 20 : 23 }}
+        >
           Rider
         </span>
         {!compact && (
-          <span className="block mt-0.5 text-[8.5px] font-extrabold tracking-[0.2em] uppercase" style={{ color: sub }}>
+          <span className="mt-0.5 block text-[8.5px] font-bold uppercase tracking-[0.22em] text-slate-400">
             Policy compiler
           </span>
         )}

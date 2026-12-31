@@ -19,12 +19,11 @@
     "test:e2e": "node scripts/e2e.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/jetbrains-mono": "^6.0.1",
-    "@fontsource-variable/manrope": "^6.0.0",
-    "@fontsource-variable/newsreader": "^6.0.2",
     "@libsql/client": "^0.18.0",
     "@noble/hashes": "^2.5.1",
+    "geist": "^1.10.0",
     "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
