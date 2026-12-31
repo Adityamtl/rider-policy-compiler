@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ArrowUpRight, CheckCircle2, FileWarning, Scale } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowUpRight, CheckCircle2, CircleAlert, FileWarning, LockKeyhole, Scale, ShieldAlert } from "lucide-react";
 import { evaluateClaim } from "@/core/engine";
 import { usd } from "@/core/money";
 import { BOOK_CLAIMS } from "@/core/claims";
@@ -15,10 +16,34 @@ const MODES: { id: Mode; label: string }[] = [
   { id: "exclusion_controls", label: "Exclusion controls" },
 ];
 
+const TONES = {
+  amber: {
+    badge: "pill-amber",
+    soft: "border-amber-400/20 bg-amber-400/[0.06]",
+    icon: "bg-amber-400/15 text-amber-300",
+    text: "text-amber-300",
+    stroke: "#fbbf24",
+  },
+  green: {
+    badge: "pill-green",
+    soft: "border-emerald-400/20 bg-emerald-400/[0.06]",
+    icon: "bg-emerald-400/15 text-emerald-300",
+    text: "text-emerald-300",
+    stroke: "#34d399",
+  },
+  red: {
+    badge: "pill-red",
+    soft: "border-rose-400/20 bg-rose-400/[0.06]",
+    icon: "bg-rose-400/15 text-rose-300",
+    text: "text-rose-300",
+    stroke: "#fb7185",
+  },
+} as const;
+
 export function HeroDecision() {
   const [mode, setMode] = useState<Mode>("open");
   const claim = useMemo(() => BOOK_CLAIMS.find((c) => c.id === "CLM-0042") ?? BOOK_CLAIMS[0], []);
-  // Ensure the hero always shows the scheduled-camera-in-vehicle scenario, not whatever CLM-0042 happens to be.
+  // The hero always shows the scheduled-camera-in-vehicle witness, not whatever CLM-0042 happens to be.
   const witness: Claim = useMemo(
     () => ({
       ...claim,
@@ -48,13 +73,7 @@ export function HeroDecision() {
   );
 
   const isOpen = result.decision === "needs_review";
-  const tone = isOpen ? "amber" : result.decision === "covered" ? "green" : "red";
-  const toneClasses = {
-    amber: { badge: "pill-amber", bar: "bg-[#d9a441]", soft: "bg-[#f8eedb]", text: "text-[#7a4b0c]" },
-    green: { badge: "pill-green", bar: "bg-[#1e6b52]", soft: "bg-[#e7f2ec]", text: "text-[#16553f]" },
-    red: { badge: "pill-red", bar: "bg-[#a23b2a]", soft: "bg-[#f7e6e1]", text: "text-[#8a2f20]" },
-  }[tone];
-
+  const tone = TONES[isOpen ? "amber" : result.decision === "covered" ? "green" : "red"];
   const shownTrace = result.trace.filter((t) => t.role !== "not_applicable").slice(0, 5);
   const clauses = result.ambiguity
     ? [
@@ -65,71 +84,115 @@ export function HeroDecision() {
 
   return (
     <div className="relative">
-      <div className="absolute -inset-3 rounded-[28px] bg-[radial-gradient(closest-side,rgba(30,107,82,.14),transparent)] blur-xl" aria-hidden />
-      <div className="relative overflow-hidden rounded-[20px] border border-[var(--line-strong)] bg-[var(--card)] shadow-[0_34px_80px_-42px_rgba(14,42,33,.6)]">
+      {/* ambient glow */}
+      <div
+        className="pointer-events-none absolute -inset-10 -z-10 rounded-[48px] opacity-70 blur-3xl"
+        style={{
+          background:
+            "radial-gradient(45% 45% at 70% 20%, rgba(52,211,153,.22), transparent 70%), radial-gradient(40% 40% at 20% 85%, rgba(99,102,241,.22), transparent 70%)",
+        }}
+        aria-hidden
+      />
+
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.985 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.21, 0.9, 0.25, 1] }}
+        className="relative overflow-hidden rounded-[26px] border border-white/10 bg-[#070d1a]/90 shadow-[0_50px_120px_-50px_rgba(0,0,0,.95),0_0_0_1px_rgba(52,211,153,.05)] backdrop-blur-2xl"
+      >
+        {/* top sheen */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-300/60 to-transparent" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
+
         {/* header */}
-        <div className="flex items-center justify-between gap-3 border-b border-[var(--line)] bg-[#f4efe4] px-5 py-3.5">
+        <div className="relative flex items-center justify-between gap-3 border-b border-white/[0.07] bg-white/[0.025] px-5 py-3.5">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--pine)] text-[#f3efe6]">
-              <Scale size={13} />
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-400 text-[#03130f] shadow-[0_8px_20px_-8px_rgba(52,211,153,.8)]">
+              <Scale size={14} strokeWidth={2.4} />
             </span>
-            <span className="text-[10.5px] font-extrabold uppercase tracking-[0.15em] text-[var(--ink-2)]">Live ruling</span>
-            <span className="font-mono text-[10.5px] text-[var(--muted)]">HR-2026-0412</span>
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-slate-200">Live ruling</span>
+            <span className="font-mono text-[10.5px] text-slate-500">HR-2026-0412</span>
           </div>
-          <span className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--card)] px-2.5 py-1 text-[10px] font-bold text-[var(--muted)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--green-2)]" /> 0 model calls
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] font-semibold text-slate-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.9)]" /> 0 model calls
           </span>
         </div>
 
-        <div className="p-5 sm:p-6">
+        <div className="relative p-5 sm:p-6">
+          {/* claim header */}
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[var(--muted)]">Claim / scheduled camera kit</p>
-              <p className="mt-1 max-w-[310px] text-[13.5px] font-semibold leading-snug text-[var(--ink)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Claim / scheduled camera kit</p>
+              <p className="mt-1.5 max-w-[320px] text-[13.5px] font-semibold leading-snug text-slate-100">
                 Aperture X2 camera kit stolen from a locked car outside a trailhead.
               </p>
-              <p className="mt-1.5 text-[11.5px] text-[var(--muted)]">Endorsement E2 · scheduled value $3,200 · claimed $3,200 · Texas</p>
+              <p className="mt-1.5 text-[11.5px] text-slate-400">Endorsement E2 · scheduled value $3,200 · claimed $3,200 · Texas</p>
             </div>
             <div className="text-left sm:text-right">
-              <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[var(--muted)]">Kernel payout</p>
-              <p className="font-display text-[42px] font-medium leading-none tracking-[-0.03em] text-[var(--ink)] tnum">{usd(result.payout)}</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Kernel payout</p>
+              <motion.p
+                key={result.payout}
+                initial={{ opacity: 0, y: 6, filter: "blur(4px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="font-display mt-1 text-[46px] font-semibold leading-none tracking-[-0.045em] text-white tnum"
+                style={{ textShadow: `0 0 34px ${tone.stroke}33` }}
+              >
+                {usd(result.payout)}
+              </motion.p>
             </div>
           </div>
 
           {/* mode tabs */}
           <div className="mt-5">
-            <p className="mb-2 text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[var(--muted)]">Interpretation of the record</p>
-            <div className="grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--line)] bg-[#eee8db] p-1">
-              {MODES.map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setMode(m.id)}
-                  className={`rounded-lg px-2 py-2 text-[11.5px] font-bold leading-tight transition-all ${
-                    mode === m.id ? "bg-[var(--card)] text-[var(--ink)] shadow-[0_1px_6px_rgba(19,32,25,.14)]" : "text-[var(--muted)] hover:text-[var(--ink)]"
-                  }`}
-                  aria-pressed={mode === m.id}
-                >
-                  {m.label}
-                </button>
-              ))}
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Interpretation of the record</p>
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-white/[0.07] bg-black/30 p-1">
+              {MODES.map((m) => {
+                const active = mode === m.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => setMode(m.id)}
+                    className={`relative rounded-xl px-2 py-2.5 text-[11.5px] font-semibold leading-tight transition-colors ${
+                      active ? "text-[#03130f]" : "text-slate-400 hover:text-slate-100"
+                    }`}
+                    aria-pressed={active}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="hero-mode-pill"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-emerald-300 to-cyan-300 shadow-[0_10px_24px_-12px_rgba(52,211,153,.9)]"
+                      />
+                    )}
+                    <span className="relative z-10">{m.label}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* verdict */}
-          <div className={`mt-4 rounded-xl border border-[var(--line)] ${toneClasses.soft} p-4`}>
+          <div className={`mt-4 rounded-2xl border p-4 transition-colors duration-300 ${tone.soft}`}>
             <div className="flex items-start gap-3">
-              <span className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/70 ${toneClasses.text}`}>
-                {isOpen ? <FileWarning size={15} /> : result.decision === "covered" ? <CheckCircle2 size={15} /> : <FileWarning size={15} />}
+              <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${tone.icon}`}>
+                {isOpen ? <FileWarning size={16} /> : result.decision === "covered" ? <CheckCircle2 size={16} /> : <ShieldAlert size={16} />}
               </span>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className={`pill ${toneClasses.badge}`}>{isOpen ? "Needs review" : result.decision === "covered" ? "Covered" : "Denied"}</span>
-                  <span className={`text-[11px] font-bold ${toneClasses.text}`}>
-                    {isOpen ? "human decision required" : result.decision === "covered" ? "E2 scheduled grant applies" : mode === "exclusion_controls" ? "Exclusion X4 applies" : "No active grant"}
+                  <span className={`pill ${tone.badge}`}>{isOpen ? "Needs review" : result.decision === "covered" ? "Covered" : "Denied"}</span>
+                  <span className={`text-[11px] font-semibold ${tone.text}`}>
+                    {isOpen
+                      ? "human decision required"
+                      : result.decision === "covered"
+                        ? "E2 scheduled grant applies"
+                        : mode === "exclusion_controls"
+                          ? "Exclusion X4 applies"
+                          : "No active grant"}
                   </span>
                 </div>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[var(--ink-2)]">
+                <p className="mt-2 text-[12.5px] leading-relaxed text-slate-300">
                   {isOpen
                     ? "E2 promises worldwide theft coverage for Scheduled Items. Exclusion X4 bars theft from an unattended vehicle. Rider refuses to pick a side — the claim goes to Product Counsel with $0 paid until a resolution is recorded."
                     : mode === "e2_controls"
@@ -140,44 +203,55 @@ export function HeroDecision() {
             </div>
           </div>
 
-          {/* trace / clauses */}
-          <div className="mt-4 grid gap-2.5">
+          {/* clauses / trace */}
+          <div className="mt-4">
             {isOpen ? (
-              <div className="rounded-xl border border-dashed border-[var(--line-strong)] bg-[#fffdf8] p-3.5">
-                <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[var(--muted)]">Clauses in tension</p>
-                <div className="mt-2 space-y-2">
+              <div className="rounded-2xl border border-dashed border-white/15 bg-white/[0.025] p-4">
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Clauses in tension</p>
+                <div className="mt-3 space-y-2.5">
                   {clauses.map((c) => (
                     <div key={c.sectionId} className="flex gap-2.5">
                       <span className="citation-chip shrink-0">{c.docId} · {c.sectionId}</span>
-                      <p className="font-display text-[13.5px] italic leading-snug text-[var(--ink-2)]">“{c.quote}”</p>
+                      <p className="text-[12.5px] font-medium italic leading-snug text-slate-300">“{c.quote}”</p>
                     </div>
                   ))}
                 </div>
               </div>
             ) : (
-              <div className="rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
-                <p className="text-[10.5px] font-extrabold uppercase tracking-[0.14em] text-[var(--muted)]">Decision trace</p>
-                <div className="mt-2 space-y-1.5">
+              <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">Decision trace</p>
+                  <span className="inline-flex items-center gap-1 font-mono text-[10px] text-emerald-300/80">
+                    <LockKeyhole size={10} /> deterministic
+                  </span>
+                </div>
+                <div className="mt-3 space-y-2">
                   {shownTrace.map((t) => (
                     <div key={`${t.ruleId}-${t.role}`} className="flex items-start gap-2.5 text-[12px]">
                       <span
                         className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${
-                          t.role === "grant" ? "bg-[var(--green)]" : t.role === "neutralized" ? "bg-[var(--gold-2)]" : t.role === "limit" ? "bg-[var(--blue)]" : "bg-[var(--red)]"
+                          t.role === "grant"
+                            ? "bg-emerald-400"
+                            : t.role === "neutralized"
+                              ? "bg-amber-400"
+                              : t.role === "limit"
+                                ? "bg-sky-400"
+                                : "bg-rose-400"
                         }`}
                       />
                       <span className="min-w-0">
-                        <span className="font-semibold text-[var(--ink)]">{t.ruleTitle}</span>
-                        <span className="ml-1.5 font-mono text-[10px] text-[var(--faint)]">{t.role}</span>
-                        <span className="block text-[11.5px] leading-snug text-[var(--muted)]">{t.effect}</span>
+                        <span className="font-semibold text-slate-100">{t.ruleTitle}</span>
+                        <span className="ml-1.5 font-mono text-[10px] text-slate-500">{t.role}</span>
+                        <span className="block text-[11.5px] leading-snug text-slate-400">{t.effect}</span>
                       </span>
                     </div>
                   ))}
                 </div>
-                <div className="mt-3 border-t border-[var(--line)] pt-2.5">
+                <div className="mt-3 border-t border-white/[0.07] pt-3">
                   {result.citations.slice(0, 1).map((c) => (
                     <div key={`${c.sectionId}-${c.quote.slice(0, 20)}`} className="flex gap-2.5">
                       <span className="citation-chip shrink-0">{c.docId} · {c.sectionId}</span>
-                      <p className="line-clamp-2 font-display text-[13px] italic leading-snug text-[var(--ink-2)]">“{c.quote}”</p>
+                      <p className="line-clamp-2 text-[12.5px] font-medium italic leading-snug text-slate-300">“{c.quote}”</p>
                     </div>
                   ))}
                 </div>
@@ -186,26 +260,34 @@ export function HeroDecision() {
           </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-[10.5px] text-[var(--muted)]">
+            <span className="font-mono text-[10.5px] text-slate-500">
               bundle 1.4.0{mode !== "open" ? ` + d.vehicle-theft.${mode}` : ""}
             </span>
-            <a href="/workspace/simulator?preset=vehicle-theft" className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-[var(--pine)]">
+            <a
+              href="/workspace/simulator?preset=vehicle-theft"
+              className="inline-flex items-center gap-1 text-[12px] font-semibold text-emerald-300 transition-colors hover:text-cyan-200"
+            >
               Open this claim in the simulator <ArrowUpRight size={13} />
             </a>
           </div>
         </div>
-      </div>
+      </motion.div>
 
       {/* floating annotation */}
-      <div className="absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--card)] px-3 py-2 shadow-[var(--shadow-pop)] sm:flex lg:-left-8">
-        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--gold-bg)] text-[var(--gold)]">
-          <FileWarning size={14} />
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.6, duration: 0.5 }}
+        className="absolute -bottom-6 -left-3 hidden items-center gap-2.5 rounded-2xl border border-white/10 bg-[#0b1324]/90 px-3.5 py-2.5 shadow-[0_24px_50px_-20px_rgba(0,0,0,.9)] backdrop-blur-xl sm:flex lg:-left-10"
+      >
+        <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-400/15 text-amber-300">
+          <CircleAlert size={15} />
         </span>
         <div className="leading-tight">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--muted)]">When wording is contested</p>
-          <p className="text-[12px] font-bold text-[var(--ink)]">Route to a named human. Never guess.</p>
+          <p className="text-[9.5px] font-bold uppercase tracking-[0.14em] text-slate-500">When wording is contested</p>
+          <p className="mt-0.5 text-[12px] font-semibold text-slate-100">Route to a named human. Never guess.</p>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }
