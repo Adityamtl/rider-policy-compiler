@@ -40,6 +40,29 @@ const AGENT_ACCENTS = [
   { bg: "#f1ece0", fg: "#36443d" },
 ];
 
+const STRUCTURED_DATA = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Rider — Policy compiler with proof",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Insurance policy implementation and verification",
+  operatingSystem: "Web",
+  url: SITE.demo,
+  codeRepository: SITE.github,
+  license: "https://opensource.org/license/mit",
+  isAccessibleForFree: true,
+  description:
+    "Six-agent compiler that turns insurance wording into citation-locked executable coverage rules, attacks them with counterexamples, and certifies the result. Claims run on a deterministic TypeScript kernel with zero model calls.",
+  featureList: [
+    "Verbatim citation-locked coverage rules",
+    "Seeded mutation testing and golden claim suite",
+    "Explicit ambiguity gate with versioned human resolutions",
+    "Deterministic SHA-256 implementation certificate",
+    "Zero-LLM claim evaluation kernel",
+    "Interactive claims simulator and Impact Studio",
+  ],
+};
+
 export default function LandingPage() {
   const allRules = [...BASE_RULES, ...AMBIGUITIES.flatMap((a) => a.options.flatMap((o) => o.resolutionRules))];
   const citations = checkCitations(allRules);
@@ -49,6 +72,10 @@ export default function LandingPage() {
 
   return (
     <div className="paper-noise min-h-screen overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA).replace(/</g, "\\u003c") }}
+      />
       {/* ------------------------------------------------------------ Nav */}
       <header className="sticky top-0 z-50 border-b border-[rgba(220,212,197,.75)] bg-[rgba(243,239,230,.86)] backdrop-blur-xl">
         <div className="landing-wrap landing-nav">
