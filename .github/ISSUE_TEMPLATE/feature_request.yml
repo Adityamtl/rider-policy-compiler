@@ -1,0 +1,50 @@
+name: Coverage scenario or rule proposal
+description: Propose a new synthetic wording interaction, golden case, mutant or ambiguity.
+title: "[scenario]: "
+labels: ["coverage", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Rider models a **synthetic** policy. Do not submit real carrier wording or confidential forms. Keep proposals citation-locked: every new rule must quote its source section verbatim.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario and why it matters
+      placeholder: Describe the claim facts, the clauses that interact, and what a legacy script would get wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: wording
+    attributes:
+      label: Proposed synthetic wording or section
+      placeholder: Include the exact clause text and where it sits (base form or endorsement).
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rule sketch
+      placeholder: Stage (grant/exclude/limit/override), predicate sketch, arithmetic, citations.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Base Coverage C
+        - Exclusion X1–X5
+        - E1 Home Business
+        - E2 Scheduled Electronics
+        - E3 Water Backup
+        - CA-1 amendment
+        - New ambiguity
+        - New mutation operator
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: The wording is synthetic or I have permission to share it publicly.
+          required: true
+        - label: The proposal can be expressed without a model call at claim time.
+          required: true
+        - label: I understand contested wording should become an ambiguity with bounded options, not a silent default.
+          required: true

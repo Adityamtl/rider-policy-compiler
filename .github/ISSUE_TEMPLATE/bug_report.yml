@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a reproducible defect in the app, kernel, pipeline, docs or evaluation harness.
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Rider is a synthetic-policy demo; do not paste secrets (`GROQ_API_KEY`, tokens) or real policyholder data.
+        For security issues, use private vulnerability reporting instead (see SECURITY.md).
+  - type: input
+    id: where
+    attributes:
+      label: Where does it happen?
+      placeholder: URL, route or file path (e.g. /workspace/simulator?preset=ca-two-story)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: Include the verdict, payout, bundle version, digest, console output or screenshots if relevant.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      multiple: true
+      options:
+        - Landing page
+        - Workspace UI
+        - Claims simulator / kernel
+        - Decisions / certificate
+        - Compile run / agents
+        - API route
+        - Evaluation harness / tests
+        - Documentation
+        - Deployment
+  - type: input
+    id: version
+    attributes:
+      label: Bundle version and browser
+      placeholder: e.g. v1.4.0 + 2 decisions, Chrome 143 on Windows
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and did not find this report.
+          required: true
+        - label: I removed secrets and any real personal or policy data.
+          required: true
+        - label: This is not a security vulnerability (those go through private reporting).
+          required: true
