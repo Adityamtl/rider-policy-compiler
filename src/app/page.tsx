@@ -561,8 +561,8 @@ export default function LandingPage() {
               <p className="eyebrow mb-3">Code &amp; docs</p>
               <ul className="space-y-2 font-medium text-zinc-600">
                 <li><a href={SITE.github} target="_blank" rel="noreferrer" className={cn("inline-flex items-center gap-1 transition-colors hover:text-zinc-950")}>GitHub <ArrowUpRight size={12} /></a></li>
-                <li><a href={`${SITE.github}#readme`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950">Architecture <ArrowUpRight size={12} /></a></li>
-                <li><a href={`${SITE.github}/blob/main/docs/SUBMISSION.md`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950">Setup <ArrowUpRight size={12} /></a></li>
+                <li><a href={`${SITE.github}/blob/main/docs/ARCHITECTURE.md`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950">Architecture <ArrowUpRight size={12} /></a></li>
+                <li><a href={`${SITE.github}#getting-started`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 transition-colors hover:text-zinc-950">Setup <ArrowUpRight size={12} /></a></li>
               </ul>
             </div>
           </div>

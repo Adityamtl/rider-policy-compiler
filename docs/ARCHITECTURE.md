@@ -16,7 +16,7 @@ This document is the technical deep-dive behind the [README](../README.md). It d
 4. **Nothing is silently omitted.** Every operative clause must compile to at least one rule; every non-operative clause must carry a written disposition. Coverage outside scope is named on the certificate.
 5. **Zero model calls at claim time.** `src/core` imports no LLM SDK, performs no I/O, uses no randomness and reads no clock for decisions. Same claim + same bundle = same cents, always.
 6. **Proof is reproducible.** The golden suite, mutation score, citation check, clause accounting, book analysis and certificate digests are recomputable from the repo with `npm test` and `npm run eval`.
-7. **The judge demo never depends on a live model.** A recorded Groq run ships in `src/agents/replay.json`; without a server key, the compile page replays it with its real artifacts and labels itself as a replay. Every other feature works with no keys at all.
+7. **The offline demo never depends on a live model.** A recorded Groq run ships in `src/agents/replay.json`; without a server key, the compile page replays it with its real artifacts and labels itself as a replay. Every other feature works with no keys at all.
 
 ### Non-goals (for this build)
 
@@ -598,7 +598,7 @@ E2E requires the app running on `http://localhost:3000` (override with `BASE_URL
 - Two ambiguities are modeled; other real-world edge cases (e.g. concurrent causation, other states’ amendatory wording, inflation guards, recoverable depreciation) are not.
 - Legacy baseline and seeded defects are illustrative, not empirical.
 - Demo decision records are unsigned browser state; there is no server decision register or multi-user collaboration in this build.
-- Compile page needs a server-side LLM key for live runs; judges without keys see the recorded replay, clearly labelled.
+- Compile page needs a server-side LLM key for live runs; visitors without keys see the recorded replay, clearly labelled.
 - Adversary probes are limited to three per run and cover a fixed claim schema; model predictions are informational and can be wrong (shown as such).
 - No authentication, rate limits or tenant isolation; before public exposure add those at the platform or app layer.
 - `issuedAt` on the certificate is the fixed bundle compile timestamp for reproducibility rather than wall-clock issuance.
@@ -608,8 +608,8 @@ E2E requires the app running on `http://localhost:3000` (override with `BASE_URL
 ## 15. References in the repo
 
 - [`README.md`](../README.md) — product narrative, results, setup, API, disclosures
-- [`docs/SUBMISSION.md`](SUBMISSION.md) — submission dossier and demo links
-- [`docs/DEMO_SCRIPT.md`](DEMO_SCRIPT.md) — walkthrough video shot list
+- [`docs/EVALUATION.md`](EVALUATION.md) — evaluation methodology and gate definitions
+- [`docs/adr/`](adr/README.md) — architecture decision records
 - [`docs/eval-report.json`](eval-report.json) — machine-readable evaluation results
 - [`src/core/`](../src/core) — kernel and domain
 - [`src/agents/`](../src/agents) — compile pipeline and recorded replay

@@ -51,7 +51,7 @@ npm run test:e2e      # 40 assertions against http://localhost:3000
 | `src/app/` | Landing page, nine workspace views, API route handlers |
 | `tests/core.test.ts` | Golden claims + verification invariants |
 | `scripts/eval.ts`, `e2e.mjs`, `compile-replay.ts` | Evaluation harness, browser E2E, replay recorder |
-| `docs/` | Architecture, ADRs, evaluation methodology, runbook, submission dossier |
+| `docs/` | Architecture, ADRs, evaluation methodology, eval report, screenshots |
 
 ## Adding a new coverage scenario (contributor recipe)
 

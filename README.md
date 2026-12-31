@@ -10,9 +10,8 @@ Built for the **Zyrelyx Global AI Hackathon 2026** (Dec 31, 2026 deadline).
 |---|---|
 | **Live app** | **<https://rider-phi-ebon.vercel.app>** · production on Vercel |
 | **Walkthrough video** | **[Watch the 5:35 technical walkthrough on YouTube](https://youtu.be/oCL3c8ALx5I)** — live six-agent compile, human decisions, claims simulator, certificate |
-| **Video transcript** | [`docs/TRANSCRIPT.md`](docs/TRANSCRIPT.md) — timestamped narration aligned to the published edit |
 | **Architecture deep-dive** | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
-| **Demo script / shot list** | [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) |
+| **Evaluation methodology** | [`docs/EVALUATION.md`](docs/EVALUATION.md) |
 | **Reproducible evaluation** | [`npm run eval`](scripts/eval.ts) → [`docs/eval-report.json`](docs/eval-report.json) |
 | **Demo product** | Harbor Renters 2026 — a **synthetic** renters policy written for this build |
 
@@ -261,7 +260,7 @@ rider/
 │  │  ├─ llm.ts             # OpenAI-compatible client, timeouts, 429 fallback, JSON extraction
 │  │  ├─ pipeline.ts        # Reader, Librarian, Compiler, Adversary, Verifier, Scribe + events
 │  │  ├─ types.ts           # Agent metadata, artifacts, stream events, stored runs
-│  │  └─ replay.json        # Recorded live Groq run used for offline judge demo
+│  │  └─ replay.json        # Recorded live Groq run used for the offline demo
 │  ├─ server/store.ts       # libSQL/Turso checkpoint store with in-memory fallback
 │  ├─ app/
 │  │  ├─ page.tsx           # Landing page with live hero ruling
@@ -274,7 +273,7 @@ rider/
 │  ├─ compile-replay.ts     # Re-run the live pipeline and re-record replay.json
 │  └─ e2e.mjs               # Browser E2E (40 assertions) against a running app
 ├─ tests/                   # 48 Vitest tests (core.test.ts + invariants.test.ts)
-├─ docs/                    # Architecture, submission dossier, demo script, eval report, screenshots
+├─ docs/                    # Architecture, ADRs, evaluation methodology, eval report, screenshots
 └─ .env.example
 ```
 
@@ -353,7 +352,7 @@ vercel env add TURSO_AUTH_TOKEN
 vercel --prod
 ```
 
-The production deployment for this submission is **<https://rider-phi-ebon.vercel.app>** (Vercel project `rider`, production env includes `GROQ_API_KEY` and `GROQ_MODEL`, storage in-memory). Even with no server-side environment variables, judges can exercise every view, the deterministic kernel, decisions, Impact Studio, certificate and the recorded Groq compile replay.
+The production deployment for this submission is **<https://rider-phi-ebon.vercel.app>** (Vercel project `rider`, production env includes `GROQ_API_KEY` and `GROQ_MODEL`, storage in-memory). Even with no server-side environment variables, visitors can exercise every view, the deterministic kernel, decisions, Impact Studio, certificate and the recorded Groq compile replay.
 
 **What persists where (demo):**
 
