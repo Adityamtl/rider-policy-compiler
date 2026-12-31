@@ -188,7 +188,7 @@ export function CounterexamplesView() {
                 <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--ink-2)]">{f.detail}</p>
 
                 {f.citations.length > 0 && (
-                  <div className="mt-4 space-y-1.5 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+                  <div className="mt-4 space-y-1.5 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
                     {f.citations.map((c, i) => (
                       <div key={`${c.docId}-${c.sectionId}-${i}`} className="flex gap-2.5">
                         <span className="citation-chip shrink-0">{c.docId} · {c.sectionId}</span>
@@ -210,12 +210,12 @@ export function CounterexamplesView() {
                     </div>
                   )}
                   {preset && (
-                    <Link href={`/workspace/simulator?preset=${preset}`} className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-[var(--pine)]">
+                    <Link href={`/workspace/simulator?preset=${preset}`} className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-white/90">
                       Open in simulator <ArrowUpRight size={13} />
                     </Link>
                   )}
                   {f.status === "decision_required" && f.witnessClaimId && !preset && (
-                    <Link href="/workspace/decisions" className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-[var(--pine)]">
+                    <Link href="/workspace/decisions" className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--green)] hover:text-white/90">
                       Review decision <ArrowRight size={13} />
                     </Link>
                   )}
@@ -266,7 +266,7 @@ export function CounterexamplesView() {
                     <td>
                       {g.decisions && Object.keys(g.decisions).length > 0 ? (
                         Object.entries(g.decisions).map(([k, v]) => (
-                          <span key={k} className="mb-1 flex w-fit items-center rounded-md border border-[var(--gold-line)] bg-[var(--gold-bg)] px-1.5 py-0.5 font-mono text-[10px] text-[#7a4b0c]">
+                          <span key={k} className="mb-1 flex w-fit items-center rounded-md border border-[var(--gold-line)] bg-[var(--gold-bg)] px-1.5 py-0.5 font-mono text-[10px] text-amber-300">
                             {k.replace("amb-", "")} = {v}
                           </span>
                         ))

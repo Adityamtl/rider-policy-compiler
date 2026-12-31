@@ -111,7 +111,7 @@ export function DecisionsView() {
       <div className="card-flat mb-6 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
           <div className="flex items-center gap-2">
-            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${openCount > 0 ? "bg-[var(--gold-bg)] text-[#7a4b0c]" : "bg-[var(--mint)] text-[#16553f]"}`}>
+            <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${openCount > 0 ? "bg-[var(--gold-bg)] text-amber-300" : "bg-[var(--mint)] text-emerald-300"}`}>
               <Gavel size={15} />
             </span>
             <div className="leading-tight">
@@ -160,7 +160,7 @@ export function DecisionsView() {
       {openCount === 0 && (
         <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-[var(--mint-line)] bg-[var(--mint)]/60 p-5 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[#16553f]" />
+            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-emerald-300" />
             <div>
               <p className="font-display text-[21px] font-medium leading-tight text-[var(--ink)]">Every contested wording now has a recorded reading.</p>
               <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted)]">
@@ -174,7 +174,7 @@ export function DecisionsView() {
         </div>
       )}
 
-      <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[var(--line)] bg-[rgba(251,249,244,.55)] px-4 py-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
+      <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[var(--line)] bg-white/[0.03] px-4 py-3 text-[11.5px] leading-relaxed text-[var(--muted)]">
         <Info size={14} className="mt-0.5 shrink-0 text-[var(--faint)]" />
         <p>
           A decision is an interpretation of <em>this synthetic demo wording</em>, not legal advice or a coverage opinion. In production, decision records are written to durable storage (libSQL/Turso) with reviewer identity and timestamp, and every certificate carries the decision digest.
@@ -257,9 +257,9 @@ function AmbiguityCard({
       className={`card scroll-mt-6 overflow-hidden transition-shadow ${focused ? "ring-2 ring-[var(--green-2)] ring-offset-2 ring-offset-[var(--paper)]" : ""}`}
     >
       {/* top strip */}
-      <div className="flex flex-col gap-3 border-b border-[var(--line)] bg-[linear-gradient(155deg,#f9f5eb,#f2ecdf)] px-5 py-5 sm:px-7">
+      <div className="flex flex-col gap-3 border-b border-[var(--line)] bg-[linear-gradient(155deg,rgba(52,211,153,.09),rgba(255,255,255,.015))] px-5 py-5 sm:px-7">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[var(--pine)] font-mono text-[10.5px] font-bold text-[#f7f3e9]">{index + 1}</span>
+          <span className="flex h-6 w-6 items-center justify-center rounded-md border border-emerald-300/25 bg-emerald-300/15 font-mono text-[10.5px] font-bold text-emerald-200">{index + 1}</span>
           {isResolved ? (
             <span className="pill pill-green"><CheckCircle2 size={11} /> Reading recorded · {resolvedOption?.label}</span>
           ) : (
@@ -279,7 +279,7 @@ function AmbiguityCard({
           <p className="eyebrow mb-3">Clauses in tension</p>
           <div className="grid gap-2.5 sm:grid-cols-2">
             {amb.clauses.map((c, i) => (
-              <div key={`${c.sectionId}-${i}`} className="rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+              <div key={`${c.sectionId}-${i}`} className="rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
                 <div className="flex items-center justify-between">
                   <span className="citation-chip">{c.docId} · {c.sectionId}</span>
                   <Quote size={12} className="text-[var(--faint)]" />
@@ -291,8 +291,8 @@ function AmbiguityCard({
 
           {/* why it matters */}
           <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-[var(--gold-line)] bg-[var(--gold-bg)]/70 px-4 py-3">
-            <Scale size={15} className="mt-0.5 shrink-0 text-[#7a4b0c]" />
-            <p className="text-[12.5px] leading-relaxed text-[#5f3c0c]"><span className="font-bold">Why it matters:</span> {amb.whyItMatters}</p>
+            <Scale size={15} className="mt-0.5 shrink-0 text-amber-300" />
+            <p className="text-[12.5px] leading-relaxed text-amber-200/85"><span className="font-bold">Why it matters:</span> {amb.whyItMatters}</p>
           </div>
 
           {/* resolved view */}
@@ -311,7 +311,7 @@ function AmbiguityCard({
                   <span className="text-[12px] font-bold text-[var(--ink)]">{resolvedOption?.summary}</span>
                 </div>
                 <p className="mt-3 text-[13px] leading-relaxed text-[var(--ink-2)]">{resolvedOption?.detail}</p>
-                <div className="mt-4 rounded-xl border border-[var(--mint-line)] bg-[#fffdf8] p-3.5">
+                <div className="mt-4 rounded-xl border border-[var(--mint-line)] bg-white/[0.035] p-3.5">
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--muted)]">Rationale on record</p>
                   <p className="mt-1.5 font-display text-[16px] italic leading-[1.5] text-[var(--ink)]">“{record?.rationale ?? "No rationale recorded."}”</p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-[var(--line)] pt-2.5 text-[11px] text-[var(--muted)]">
@@ -324,7 +324,7 @@ function AmbiguityCard({
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--muted)]">Rules now armed in the bundle</p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {resolvedRules.map((r) => (
-                      <Link key={r.id} href={`/workspace/rules#${r.id}`} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--mint-line)] bg-[#fffdf8] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--ink-2)] hover:border-[var(--green-2)]">
+                      <Link key={r.id} href={`/workspace/rules#${r.id}`} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--mint-line)] bg-white/[0.035] px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--ink-2)] hover:border-[var(--green-2)]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--green)]" /> {r.id} <ArrowRight size={11} />
                       </Link>
                     ))}
@@ -349,12 +349,12 @@ function AmbiguityCard({
                       className={`group rounded-2xl border-2 p-4 text-left transition-all ${
                         active
                           ? "border-[var(--green)] bg-[var(--mint)]/45 shadow-[0_1px_0_rgba(19,32,25,.03),0_18px_36px_-28px_rgba(14,42,33,.5)]"
-                          : "border-[var(--line)] bg-[#fffdf8] hover:border-[var(--line-strong)]"
+                          : "border-[var(--line)] bg-white/[0.035] hover:border-[var(--line-strong)]"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[13.5px] font-extrabold text-[var(--ink)]">{opt.label}</span>
-                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${active ? "border-[var(--green)] bg-[var(--green)] text-white" : "border-[var(--line-strong)] bg-white text-transparent"}`}>
+                        <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${active ? "border-[var(--green)] bg-[var(--green)] text-white" : "border-[var(--line-strong)] bg-transparent text-transparent"}`}>
                           <CheckCircle2 size={11} />
                         </span>
                       </div>
@@ -387,7 +387,7 @@ function AmbiguityCard({
                   {selected && (
                     <button
                       type="button"
-                      className="text-[11px] font-bold text-[var(--green)] hover:text-[var(--pine)]"
+                      className="text-[11px] font-bold text-[var(--green)] hover:text-white/90"
                       onClick={() => setRationale(SUGGESTED_RATIONALE[`${amb.id}:${selected}`] ?? "")}
                     >
                       Use suggested wording
@@ -432,7 +432,7 @@ function AmbiguityCard({
             Same 120 claims, current decisions on every other question, one reading varied at a time.
           </p>
 
-          <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[#fffdf8] p-4">
+          <div className="mt-4 rounded-2xl border border-[var(--line)] bg-white/[0.035] p-4">
             <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[var(--muted)]">If this stays open</p>
             <div className="mt-1.5 flex items-baseline gap-2">
               <p className="font-display text-[30px] font-medium leading-none tracking-[-0.02em] text-[var(--ink)] tnum">{usd(data.baseBook.enginePaid)}</p>
@@ -440,7 +440,7 @@ function AmbiguityCard({
             </div>
             <div className="mt-3 grid grid-cols-3 gap-2 text-center">
               <div className="rounded-lg bg-[var(--paper)] px-2 py-2">
-                <p className="font-mono text-[14px] font-bold text-[#16553f]">{data.baseBook.counts.covered}</p>
+                <p className="font-mono text-[14px] font-bold text-emerald-300">{data.baseBook.counts.covered}</p>
                 <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Covered</p>
               </div>
               <div className="rounded-lg bg-[var(--paper)] px-2 py-2">
@@ -448,8 +448,8 @@ function AmbiguityCard({
                 <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Denied</p>
               </div>
               <div className="rounded-lg bg-[var(--gold-bg)] px-2 py-2">
-                <p className="font-mono text-[14px] font-bold text-[#7a4b0c]">{data.baseBook.counts.needs_review}</p>
-                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-[#7a4b0c]">Review</p>
+                <p className="font-mono text-[14px] font-bold text-amber-300">{data.baseBook.counts.needs_review}</p>
+                <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-amber-300">Review</p>
               </div>
             </div>
             <p className="mt-2.5 text-[11px] leading-snug text-[var(--muted)]">
@@ -462,7 +462,7 @@ function AmbiguityCard({
               const imp = data.impacts.find((i) => i.optionId === opt.id);
               if (!imp) return null;
               return (
-                <div key={opt.id} className="rounded-xl border border-[var(--line)] bg-[#fffdf8] px-3.5 py-3">
+                <div key={opt.id} className="rounded-xl border border-[var(--line)] bg-white/[0.035] px-3.5 py-3">
                   <p className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[var(--muted)]">{opt.label}</p>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
                     <span className="font-display text-[22px] font-medium leading-none tracking-[-0.02em] text-[var(--ink)] tnum">{usd(imp.paid)}</span>
@@ -482,10 +482,10 @@ function AmbiguityCard({
           </div>
 
           {selectedImpact && (
-            <div className="mt-3 rounded-xl bg-[var(--pine)] p-3.5 text-[11.5px] leading-relaxed text-[#e9e3d6]">
-              <span className="block text-[9.5px] font-extrabold uppercase tracking-[0.13em] text-[#9fd3bd]">Selected reading</span>
-              <span className="mt-1 block font-bold text-[#fbf7ee]">{amb.options.find((o) => o.id === selected)?.label}</span>
-              Would pay <span className="font-mono font-bold text-[#f0c878]">{usd(selectedImpact.paid)}</span> across the book ({selectedImpact.deltaVsOpen >= 0 ? "+" : "−"}{usd(Math.abs(selectedImpact.deltaVsOpen))} vs leaving the question open).
+            <div className="mt-3 rounded-xl border border-emerald-300/20 bg-emerald-300/[0.08] p-3.5 text-[11.5px] leading-relaxed text-slate-300">
+              <span className="block text-[9.5px] font-bold uppercase tracking-[0.13em] text-emerald-300">Selected reading</span>
+              <span className="mt-1 block font-bold text-white">{amb.options.find((o) => o.id === selected)?.label}</span>
+              Would pay <span className="font-mono font-bold text-amber-300">{usd(selectedImpact.paid)}</span> across the book ({selectedImpact.deltaVsOpen >= 0 ? "+" : "−"}{usd(Math.abs(selectedImpact.deltaVsOpen))} vs leaving the question open).
             </div>
           )}
         </aside>

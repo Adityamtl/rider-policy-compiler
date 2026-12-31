@@ -38,12 +38,12 @@ const AGENT_ICONS: Record<AgentId, React.ComponentType<{ size?: number }>> = {
 };
 
 const AGENT_ACCENTS: Record<AgentId, { bg: string; fg: string }> = {
-  reader: { bg: "#e7f2ec", fg: "#16553f" },
-  librarian: { bg: "#e9f0f6", fg: "#274c6c" },
-  compiler: { bg: "#f1ece0", fg: "#36443d" },
-  adversary: { bg: "#f8eedb", fg: "#7a4b0c" },
-  verifier: { bg: "#e7f2ec", fg: "#16553f" },
-  scribe: { bg: "#f1ece0", fg: "#36443d" },
+  reader: { bg: "rgba(52,211,153,.14)", fg: "#6ee7b7" },
+  librarian: { bg: "rgba(34,211,238,.14)", fg: "#67e8f9" },
+  compiler: { bg: "rgba(167,139,250,.14)", fg: "#c4b5fd" },
+  adversary: { bg: "rgba(251,191,36,.14)", fg: "#fcd34d" },
+  verifier: { bg: "rgba(52,211,153,.14)", fg: "#6ee7b7" },
+  scribe: { bg: "rgba(148,163,184,.14)", fg: "#cbd5e1" },
 };
 
 type StageStatus = "idle" | "running" | "done" | "error";
@@ -348,7 +348,7 @@ export function CompileView() {
 
       {error && (
         <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-[var(--red-line)] bg-[var(--red-bg)] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-start gap-2.5 text-[12.5px] text-[#7d2a1d]">
+          <div className="flex items-start gap-2.5 text-[12.5px] text-rose-300">
             <CircleAlert size={16} className="mt-0.5 shrink-0" />
             <p><span className="font-bold">Run issue:</span> {error}</p>
           </div>
@@ -425,8 +425,8 @@ export function CompileView() {
 
                     {st.status === "running" && (
                       <div className="mt-3.5 space-y-2 rounded-xl border border-dashed border-[var(--line-strong)] bg-[var(--card-2)] p-3.5">
-                        <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-[rgba(19,32,25,.1)]" />
-                        <div className="h-2.5 w-1/2 animate-pulse rounded-full bg-[rgba(19,32,25,.07)]" />
+                        <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-white/[0.1]" />
+                        <div className="h-2.5 w-1/2 animate-pulse rounded-full bg-white/[0.07]" />
                         <p className="text-[11px] font-semibold text-[var(--muted)]">Calling {meta.tools[0]}()…</p>
                       </div>
                     )}
@@ -463,7 +463,7 @@ export function CompileView() {
             {gates.length === 0 ? (
               <div className="space-y-2.5 p-5">
                 {[0, 1, 2, 3].map((i) => (
-                  <div key={i} className="h-9 animate-pulse rounded-lg bg-[rgba(19,32,25,.06)]" />
+                  <div key={i} className="h-9 animate-pulse rounded-lg bg-white/[0.06]" />
                 ))}
                 <p className="text-[11.5px] text-[var(--muted)]">Waiting for the Verifier…</p>
               </div>
@@ -512,9 +512,9 @@ export function CompileView() {
                 </>
               ) : (
                 <div className="space-y-2">
-                  <div className="h-3 w-full animate-pulse rounded-full bg-[rgba(19,32,25,.08)]" />
-                  <div className="h-3 w-11/12 animate-pulse rounded-full bg-[rgba(19,32,25,.07)]" />
-                  <div className="h-3 w-4/5 animate-pulse rounded-full bg-[rgba(19,32,25,.07)]" />
+                  <div className="h-3 w-full animate-pulse rounded-full bg-white/[0.08]" />
+                  <div className="h-3 w-11/12 animate-pulse rounded-full bg-white/[0.07]" />
+                  <div className="h-3 w-4/5 animate-pulse rounded-full bg-white/[0.07]" />
                   <p className="pt-2 text-[11.5px] text-[var(--muted)]">Scribe writes the memo after the Verifier closes the gates.</p>
                 </div>
               )}
@@ -543,7 +543,7 @@ export function CompileView() {
               ) : (
                 runs.slice(0, 6).map((r) => (
                   <div key={r.id} className="flex items-center gap-3 px-5 py-3">
-                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${r.status === "passed" ? "bg-[var(--mint)] text-[#16553f]" : "bg-[var(--red-bg)] text-[var(--red)]"}`}>
+                    <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${r.status === "passed" ? "bg-[var(--mint)] text-emerald-300" : "bg-[var(--red-bg)] text-[var(--red)]"}`}>
                       {r.status === "passed" ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
                     </span>
                     <div className="min-w-0 flex-1">
@@ -559,7 +559,7 @@ export function CompileView() {
             </div>
             <div className="flex items-center justify-between border-t border-[var(--line)] bg-[var(--card-2)] px-5 py-3 text-[11px] text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5"><History size={12} /> Exhibit only — compile runs never change claim decisions.</span>
-              <a href="/api/runs" className="font-mono font-bold text-[var(--green)] hover:text-[var(--pine)]" target="_blank" rel="noreferrer">/api/runs</a>
+              <a href="/api/runs" className="font-mono font-bold text-[var(--green)] hover:text-white/90" target="_blank" rel="noreferrer">/api/runs</a>
             </div>
           </section>
         </div>
@@ -584,7 +584,7 @@ function StageArtifact({
   if (stage === "reader") {
     const a = artifact as ReaderArtifact;
     return (
-      <div className="mt-3 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+      <div className="mt-3 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
         <div className="flex flex-wrap gap-1.5">
           <span className="pill pill-neutral">{a.sectionsParsed}/{a.sectionsTotal} parsed</span>
           <span className={`pill ${a.agreement === a.sectionsTotal ? "pill-green" : "pill-amber"}`}>{a.agreement}/{a.sectionsTotal} kind agreement</span>
@@ -610,7 +610,7 @@ function StageArtifact({
   if (stage === "librarian") {
     const a = artifact as LibrarianArtifact;
     return (
-      <div className="mt-3 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+      <div className="mt-3 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
         <div className="flex flex-wrap gap-1.5">
           <span className="pill pill-neutral">{a.documents} forms</span>
           <span className="pill pill-neutral">{a.sectionsIndexed} sections indexed</span>
@@ -618,7 +618,7 @@ function StageArtifact({
           <span className="pill pill-green">{a.verbatimQuotes} verbatim quotes</span>
           <span className="pill pill-blue">{a.precedenceNotes.length} precedence notes</span>
         </div>
-        <button type="button" onClick={onToggle} className="mt-2.5 text-[11.5px] font-bold text-[var(--green)] hover:text-[var(--pine)]">
+        <button type="button" onClick={onToggle} className="mt-2.5 text-[11.5px] font-bold text-[var(--green)] hover:text-white/90">
           {expanded ? "Hide precedence notes" : `Read ${a.precedenceNotes.length} precedence notes`}
         </button>
         {expanded && (
@@ -641,7 +641,7 @@ function StageArtifact({
   if (stage === "compiler") {
     const a = artifact as CompilerArtifact;
     return (
-      <div className="mt-3 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+      <div className="mt-3 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
         <div className="flex flex-wrap gap-1.5">
           <span className="pill pill-green">{a.baseRules} base rules</span>
           <span className="pill pill-amber">{a.decisionRules} decision-armed</span>
@@ -658,7 +658,7 @@ function StageArtifact({
   if (stage === "adversary") {
     const a = artifact as AdversaryArtifact;
     return (
-      <div className="mt-3 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+      <div className="mt-3 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="pill pill-green"><ShieldAlert size={11} /> {a.mutantsKilled}/{a.mutantsTotal} mutants killed</span>
           <span className="pill pill-neutral">{Math.round(a.mutationScore * 100)}% mutation score</span>
@@ -685,7 +685,7 @@ function StageArtifact({
                   </span>
                 )}
                 {p.predictionCorrect === true && <span className="inline-flex items-center gap-1 font-bold text-[var(--green)]"><CheckCircle2 size={11} /> confirmed</span>}
-                {p.predictionCorrect === false && <span className="inline-flex items-center gap-1 font-bold text-[#7a4b0c]"><CircleAlert size={11} /> kernel overruled model</span>}
+                {p.predictionCorrect === false && <span className="inline-flex items-center gap-1 font-bold text-amber-300"><CircleAlert size={11} /> kernel overruled model</span>}
                 {p.origin === "canonical" && <span className="pill pill-neutral">canonical probe</span>}
               </div>
             </div>
@@ -712,7 +712,7 @@ function StageArtifact({
   if (stage === "scribe") {
     const a = artifact as ScribeArtifact;
     return (
-      <div className="mt-3 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5">
+      <div className="mt-3 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5">
         <p className="text-[11.5px] leading-relaxed text-[var(--muted)]">The memo below is documentation only. It is not part of the certificate digest and cannot alter rules, gates or verdicts.</p>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {a.caveats.map((c, i) => <span key={i} className="pill pill-neutral !whitespace-normal !text-left">{c}</span>)}

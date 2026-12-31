@@ -51,7 +51,7 @@ export function StatCard({
     neutral: "bg-[var(--line-strong)]",
     amber: "bg-[var(--gold-2)]",
     green: "bg-[var(--green-2)]",
-    red: "bg-[#c56b5a]",
+    red: "bg-rose-400",
   }[tone];
   const inner = (
     <div className={`relative h-full overflow-hidden rounded-2xl border ${border} bg-[var(--card)] p-4 shadow-[var(--shadow-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--shadow-pop)] sm:p-5`}>

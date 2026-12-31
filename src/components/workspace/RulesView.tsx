@@ -23,7 +23,7 @@ import type { Rule } from "@/core/types";
 
 const STAGE_META: Record<Rule["stage"], { label: string; cls: string; bar: string; Icon: React.ComponentType<{ size?: number }> }> = {
   grant: { label: "Grant", cls: "pill-green", bar: "bg-[var(--green)]", Icon: ShieldCheck },
-  exclude: { label: "Exclusion", cls: "pill-red", bar: "bg-[#b0473a]", Icon: Ban },
+  exclude: { label: "Exclusion", cls: "pill-red", bar: "bg-rose-400", Icon: Ban },
   limit: { label: "Limit", cls: "pill-amber", bar: "bg-[var(--gold-2)]", Icon: Gauge },
   override: { label: "Override", cls: "pill-blue", bar: "bg-[var(--blue)]", Icon: Repeat },
 };
@@ -228,7 +228,7 @@ export function RulesView() {
 
                     {/* body */}
                     <div className="grid gap-3 px-5 pb-4 lg:grid-cols-[1.05fr_0.95fr]">
-                      <div className="rounded-xl border border-[var(--line)] bg-[#fffdf8] px-3.5 py-3">
+                      <div className="rounded-xl border border-[var(--line)] bg-white/[0.035] px-3.5 py-3">
                         <p className="text-[9.5px] font-extrabold uppercase tracking-[0.13em] text-[var(--faint)]">When</p>
                         <p className="mt-1 text-[12.5px] font-semibold leading-snug text-[var(--ink-2)]">{describePred(rule.when)}</p>
                       </div>
@@ -254,7 +254,7 @@ export function RulesView() {
                             <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[var(--muted)]">Typed predicate</p>
                             <pre className="code-block whitespace-pre-wrap !text-[11px]">{`// ${rule.id}\nwhen(${predToCode(rule.when)})`}</pre>
                             {info && (
-                              <div className="mt-3 rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3.5 text-[11.5px] leading-relaxed text-[var(--muted)]">
+                              <div className="mt-3 rounded-xl border border-[var(--line)] bg-white/[0.035] p-3.5 text-[11.5px] leading-relaxed text-[var(--muted)]">
                                 <p className="font-bold text-[var(--ink)]">Armed by human decision</p>
                                 <p className="mt-1">{info.ambiguityTitle}</p>
                                 <p className="mt-1.5">
@@ -263,7 +263,7 @@ export function RulesView() {
                                 </p>
                                 {record?.rationale && <p className="mt-1.5 border-t border-[var(--line)] pt-1.5 italic">“{record.rationale}”</p>}
                                 {!choice && (
-                                  <Link href={`/workspace/decisions?focus=${info.ambiguityId}`} className="mt-2 inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-[var(--pine)]">
+                                  <Link href={`/workspace/decisions?focus=${info.ambiguityId}`} className="mt-2 inline-flex items-center gap-1 font-bold text-[var(--green)] hover:text-white/90">
                                     Review this decision <ArrowRight size={12} />
                                   </Link>
                                 )}
@@ -274,7 +274,7 @@ export function RulesView() {
                             <p className="mb-2 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[var(--muted)]">Verbatim citations ({rule.sources.length})</p>
                             <div className="space-y-2">
                               {rule.sources.map((c, i) => (
-                                <div key={`${c.sectionId}-${i}`} className="rounded-xl border border-[var(--line)] bg-[#fffdf8] p-3">
+                                <div key={`${c.sectionId}-${i}`} className="rounded-xl border border-[var(--line)] bg-white/[0.035] p-3">
                                   <div className="flex items-center justify-between gap-2">
                                     <span className="citation-chip">{c.docId} · {c.sectionId}</span>
                                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[var(--green)]"><CheckCircle2 size={11} /> verbatim</span>
