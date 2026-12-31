@@ -125,7 +125,7 @@ export default function LandingPage() {
           <div className="absolute inset-x-0 top-0 h-[560px] rule-grid opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
           <div className="absolute -top-32 left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(5,150,105,0.10),transparent)]" />
         </div>
-        <div className="landing-wrap relative grid items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:pb-28 lg:pt-20">
+        <div className="landing-wrap relative grid grid-cols-[minmax(0,1fr)] items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:pb-28 lg:pt-20">
           <div className="animate-rise">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-zinc-200 bg-white py-1 pl-1 pr-3.5 text-[11px] font-medium text-zinc-600 shadow-sm">
               <span className="rounded-full bg-zinc-900 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
@@ -185,7 +185,7 @@ export default function LandingPage() {
 
       {/* ----------------------------------------------------------- Why */}
       <section id="why" className="landing-wrap scroll-mt-24 py-24 lg:py-28">
-        <div className="grid gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow">The gap isn&apos;t intelligence. It&apos;s proof.</p>
             <h2 className="font-display mt-4 text-[38px] font-semibold leading-[1.06] tracking-[-0.03em] text-zinc-950 sm:text-[48px]">
@@ -417,7 +417,7 @@ export default function LandingPage() {
       <section id="architecture" className="scroll-mt-20 px-4 pb-24 sm:px-6 lg:pb-28">
         <Reveal className="mx-auto max-w-[1160px]">
           <Card className="relative overflow-hidden rounded-2xl p-7 shadow-[0_24px_60px_-32px_rgba(16,24,40,0.25)] sm:p-10 lg:p-14">
-            <div className="relative grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+            <div className="relative grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
               <div>
                 <p className="eyebrow">Architecture for audit</p>
                 <h2 className="font-display mt-4 text-[36px] font-semibold leading-[1.06] tracking-[-0.03em] text-zinc-950 sm:text-[46px]">
@@ -447,8 +447,8 @@ export default function LandingPage() {
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-sm">
+              <div className="min-w-0 space-y-4">
+                <div className="min-w-0 overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 shadow-sm">
                   <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
                     <span className="inline-flex items-center gap-2 font-mono text-[10.5px] text-zinc-400"><Terminal size={12} className="text-emerald-400" /> POST /api/evaluate</span>
                     <Badge variant="secondary" className="border-zinc-700 bg-zinc-800 text-zinc-100">llmCalls: 0</Badge>
