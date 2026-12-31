@@ -97,7 +97,7 @@ The model does language work at compile time. Deterministic TypeScript does proo
   3. Building the deterministic kernel, rule DSL, citation/coverage/mutation verifiers, 35 golden cases, 120-claim seeded book and illustrative legacy baseline.
   4. Adding the six-agent compile pipeline with live Groq calls, schema validation and fallbacks; recording the passing replay.
   5. Building the full Next.js workspace and certificate, browser-testing 40 assertions, fuzzing layout at mobile width, and writing the evaluation harness.
-- **Stack:** Next.js 16.5 (App Router), React 19.3, TypeScript 7.1 (strict), Tailwind CSS 4.3, Zod 4, `@noble/hashes`, `@libsql/client`, lucide-react, Geist, motion; Vitest, tsx, playwright-core; Groq `openai/gpt-oss-120b` and `openai/gpt-oss-20b` at compile time only.
+- **Stack:** Next.js 16.5 (App Router), React 19.3, TypeScript 7.1 (strict), Tailwind CSS 4.3 with shadcn/ui-style primitives (Radix Slot, class-variance-authority, clsx, tailwind-merge), Zod 4, `@noble/hashes`, `@libsql/client`, lucide-react, Geist, motion; Vitest, tsx, playwright-core; Groq `openai/gpt-oss-120b` and `openai/gpt-oss-20b` at compile time only.
 - **AI assistance:** built with OpenCode as an AI coding agent; every artifact is verified by tests, type checks, evaluation harness, production build and browser E2E.
 
 ## 6. Challenges and what was learned
@@ -106,7 +106,7 @@ The model does language work at compile time. Deterministic TypeScript does proo
 - **Keeping models on a short leash without making them decorative.** Models genuinely contribute (reading, precedence notes, adversarial probes, memo), but every model output is checked against deterministic tools and every stage has a fallback. We learned to show model errors rather than hide them — e.g. the Adversary’s wrong prediction in an earlier run and Reader’s two classification disagreements are displayed honestly.
 - **Getting verification gates to compose with decisions.** A subtle bug surfaced during browser E2E: verifying a bundle that already contained selected resolution rules appended all option rules again and produced false duplicate-id failures. Fixed by deduplicating against rules already present while still detecting duplicates in the input bundle; covered by tests and E2E.
 - **Determinism vs latency.** Free-tier model calls rate-limit and can be slow or return invalid JSON. Timeouts, fast-model fallback, 429 retry and deterministic per-stage fallbacks keep the pipeline reliable while the recorded replay guarantees an offline judge demo.
-- **Designing a financial-grade UI.** Visual language (warm paper, pine green, serif display type, exact tabular numbers) had to feel like an audit instrument rather than a generic dashboard; responsive overflow bugs had to be found with real browser measurements.
+- **Designing a financial-grade UI.** The interface had to feel like an audit instrument rather than a generic dashboard: a light shadcn/ui-style zinc system with white surfaces, zinc borders, one emerald accent, Geist typography, real Button/Card/Badge primitives and motion-driven hero transitions. Responsive bugs — including a 436px mobile grid blowout caused by an architecture code block — had to be found with real browser measurements.
 
 ## 7. Accomplishments we’re proud of
 
@@ -115,7 +115,7 @@ The model does language work at compile time. Deterministic TypeScript does proo
 - **Zero LLM calls** per claim evaluation, exposed explicitly in the API response and UI.
 - **Two genuinely hard wording conflicts** modeled end-to-end with live dollar impact across a 120-claim book ($43,577 spread between readings).
 - **Reproducible certificate** whose digest changes with decisions and is stable on recomputation.
-- **A real streaming multi-agent pipeline** with recorded artifacts, plus a **40-assertion browser E2E** and **41 unit/integration tests**.
+- **A real streaming multi-agent pipeline** with recorded artifacts, plus a **40-assertion browser E2E** and **48 unit/integration tests**.
 - Honest boundaries: synthetic policy, out-of-scope coverages named on the certificate, deterministic fallback for every model call, legacy baseline labelled illustrative.
 
 ## 8. What’s next
@@ -161,7 +161,7 @@ npm run compile:replay
 ## 11. Required disclosures
 
 - **Original work / build window.** All application code, prompts, synthetic Harbor Renters 2026 wording, synthetic claims, legacy baseline, design and documentation were created during the Zyrelyx hackathon submission window (December 2026). No pre-existing application repo was reused.
-- **Third-party components.** Open-source packages (Next.js, React, TypeScript, Tailwind CSS, Zod, `@noble/hashes`, `@libsql/client`, lucide-react, Geist fonts, motion, Vitest, tsx, playwright-core) are used unmodified under their licenses (MIT, Apache-2.0, ISC, OFL-1.1). A full table is in the [README](../README.md#hackathon-disclosures).
+- **Third-party components.** Open-source packages (Next.js, React, TypeScript, Tailwind CSS, Radix Slot, class-variance-authority, clsx, tailwind-merge, Zod, `@noble/hashes`, `@libsql/client`, lucide-react, Geist fonts, motion, Vitest, tsx, playwright-core) are used unmodified under their licenses (MIT, Apache-2.0, ISC, OFL-1.1). A full table is in the [README](../README.md#hackathon-disclosures).
 - **LLM providers.** Groq hosts the open-weight models used at compile time (`openai/gpt-oss-120b` primary, `openai/gpt-oss-20b` fast fallback). No LLM is used at claim evaluation time. The project supports any OpenAI-compatible endpoint via configuration. No real user data is sent to any provider.
 - **AI coding assistance.** Built with OpenCode as an agentic pair-programmer; output verified by automated tests, type checking, build and browser E2E.
 - **Data.** Synthetic only. “Harbor Mutual Insurance Company” is fictional; all names, claims and events are generated. No real carrier, consumer or claims data is included.

@@ -17,7 +17,7 @@ Requires Node 20.9+ (Node 24 recommended).
 
 ```bash
 npm ci
-npm run verify        # typecheck + 41 tests + evaluation report + production build
+npm run verify        # typecheck + 48 tests + evaluation report + production build
 npm run dev           # http://localhost:3000
 ```
 
@@ -65,7 +65,7 @@ npm run test:e2e      # 40 assertions against http://localhost:3000
 ## Style
 
 - TypeScript strict mode; no `any` in new production code.
-- Match the existing visual language (`src/app/globals.css` variables; warm paper, pine, gold, red, blue).
+- Match the existing visual language: light zinc theme with white surfaces, zinc borders, a single emerald accent and semantic amber/rose/blue tones (`src/app/globals.css` variables). Prefer the shadcn/ui-style primitives in `src/components/ui/` (Button, Card, Badge) and `cn()` from `src/lib/utils.ts` for new UI.
 - Use integer cents (`usd()` only at display boundaries).
 - Format timestamps deterministically in UTC when a value can be server-rendered.
 - Keep changes scoped; avoid unrelated refactors in the same PR.

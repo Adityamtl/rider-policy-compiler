@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Compile insurance wording into citation-locked rules, attack them with counterexamples, and certify the result. Claims run on a deterministic kernel with zero model calls.",
     start_url: "/",
     display: "standalone",
-    background_color: "#f3efe6",
-    theme_color: "#0e2a21",
+    background_color: "#fafafa",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/icon.svg",

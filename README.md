@@ -409,6 +409,10 @@ Rider is a hackathon proof of concept built around a **synthetic** policy. It is
   | lucide-react 1.97.0 | Icons | ISC |
   | geist 1.10.0 | Self-hosted Geist Sans/Mono fonts | OFL-1.1 |
   | motion 15.0.4 | Landing and hero animations | MIT |
+  | @radix-ui/react-slot 1.5.6 | Slot primitive behind shadcn/ui Button `asChild` | MIT |
+  | class-variance-authority 0.7.1 | Variant API for shadcn/ui primitives | Apache-2.0 |
+  | clsx 2.1.1 | Class name composition via `cn()` | MIT |
+  | tailwind-merge 3.7.3 | Tailwind class conflict resolution via `cn()` | MIT |
   | Vitest 5.1.2 | Test runner (dev) | MIT |
   | tsx 4.23.18 | TypeScript runner (dev) | MIT |
   | playwright-core 1.66.1 | Browser E2E (dev, local Chrome) | Apache-2.0 |

@@ -127,7 +127,7 @@ export default function LandingPage() {
         </div>
         <div className="landing-wrap relative grid grid-cols-[minmax(0,1fr)] items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.02fr_0.98fr] lg:pb-28 lg:pt-20">
           <div className="animate-rise">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-zinc-200 bg-white py-1 pl-1 pr-3.5 text-[11px] font-medium text-zinc-600 shadow-sm">
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-zinc-200 bg-white py-1 pl-1 pr-3.5 text-[11px] font-medium text-zinc-600 shadow-sm sm:rounded-full">
               <span className="rounded-full bg-zinc-900 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-white">
                 Zyrelyx Global AI Hackathon 2026
               </span>

@@ -8,7 +8,7 @@ Rider today is a working proof of concept on a synthetic renters product. This r
 - Citation lock, clause accounting, 35 golden claims, 27 mutants, six independent gates, SHA-256 certificate.
 - Six-agent compile pipeline with a live Groq path, recorded replay, Zod validation and deterministic fallbacks.
 - Interactive workspace, decision register (browser-local), simulator, Impact Studio and certificate.
-- 41 unit/verification tests, 40-assertion browser E2E, reproducible evaluation harness.
+- 48 unit/verification tests, 40-assertion browser E2E, reproducible evaluation harness.
 
 ## Horizon 1 — Audit-grade single-tenant pilot (0–3 months)
 
