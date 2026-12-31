@@ -228,7 +228,7 @@ Add `"decisions": { "amb-vehicle-theft": "e2_controls" }` and the same claim ret
 | Layer | Choice |
 |---|---|
 | App | **Next.js 16.5** (App Router, route handlers, streaming), **React 19.3**, **TypeScript 7.1** (strict) |
-| Styling | **Tailwind CSS 4.3** plus a hand-built dark "fintech observability" design system in `globals.css` (deep-slate surfaces, emerald→cyan accents, glass cards; **Geist** Sans/Mono; **motion** for hero and landing interactions) |
+| Styling | **Tailwind CSS 4.3** with **shadcn/ui** components (`src/components/ui/`: Button, Card, Badge on Radix + CVA + `cn()`), a light zinc design system in `globals.css`, **Geist** Sans/Mono, and **motion** for hero/landing interactions |
 | Validation | **Zod 4** for rule schema and API inputs |
 | Hashing | **@noble/hashes** SHA-256 over canonical JSON |
 | Persistence | **@libsql/client** for optional Turso/libSQL compile-run checkpoints; in-memory fallback |
